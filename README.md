@@ -49,8 +49,8 @@ Role first, then the status the document declares. A label is a role, not an app
 | 2 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE for the acceptance criteria of KOS-SKILL-001; PROPOSED (not accepted, weighted or credited) | What the first task must satisfy |
 | 3 | [docs/architecture/README.md](docs/architecture/README.md) | PROPOSED architecture consolidation package; owner decisions recorded; repository-adopted, normative contract approval pending upstream review | Architecture decisions and dependencies |
 | 4 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (proposed registry, PD-004) | Which tasks exist and their status |
-| 5 | [planning/MILESTONE.md](planning/MILESTONE.md) | REFERENCE: derived from kritva-program, which owns the schedule; may lag the program record | Proposed milestones |
-| 6 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: the repository's own record, as of the governance baseline commit | Milestone status and evidence |
+| 5 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
+| 6 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
 | 7 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
 | 8 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
 | 9 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
@@ -102,7 +102,7 @@ The Mind and Motion references above pin the reviewed source snapshots for trace
 
 ## 8. Milestones and Implementation Plan
 
-Proposed milestones, from [planning/MILESTONE.md](planning/MILESTONE.md) (generated from kritva-program `v2/planning/milestones.json`; edit them there) and the status recorded in [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md):
+Proposed milestone outcomes below; the dates live only in kritva-program `v2/planning/milestones.json` (see the pointer in [planning/MILESTONE.md](planning/MILESTONE.md)), and the status recorded in [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) is a historical snapshot:
 
 | ID | Program milestone | Status recorded here | Outcome (proposed) |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Proposed milestones, from [planning/MILESTONE.md](planning/MILESTONE.md) (genera
 | PROPOSED-NEW-SKILL-004 | V2-M5 EXECUTION | PROPOSED programme work item | Runtime against simulated capabilities; resolve multi-proposal scheduling. |
 | PROPOSED-NEW-SKILL-005 | V2-M8 PRODUCTION | PROPOSED programme work item | Production readiness. |
 
-The target dates are in [planning/MILESTONE.md](planning/MILESTONE.md); that file is a derived reference and may lag kritva-program, which maintains the authoritative schedule in `v2/planning/milestones.json`; refer to the program milestone plan for current owner-approved planning dates and schedule decisions. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. The package is architecture documentation only and normative schemas remain outstanding. No M1 progress or completion is claimed. The status table is "as of the governance baseline commit" and may lag the repository (it shows the governance baseline as IN_REVIEW although the baseline change has since been merged). A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it, and no completion record exists.
+The dates are in kritva-program `v2/planning/milestones.json` only, reached through the pointer in [planning/MILESTONE.md](planning/MILESTONE.md); this repository does not copy them. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. The package is architecture documentation only and normative schemas remain outstanding. No M1 progress or completion is claimed. The status table is "as of the governance baseline commit" and may lag the repository (it shows the governance baseline as IN_REVIEW although the baseline change has since been merged). A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it, and no completion record exists.
 
 ## 9. Tasks and Acceptance Criteria
 
