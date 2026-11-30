@@ -25,7 +25,7 @@ All eight ADRs have the common status PROPOSED — REPOSITORY-ADOPTED; NORMATIVE
 ## Scope boundary
 This package defines architecture direction and contract requirements. It does not implement a registry, identity provider, authorization service, capability registry service, safety controller, Skill runtime, Motion adapter, event store or resource measurement system.
 
-## Required review before adoption
+## Review checklist for repository adoption (PR #25); normative contract approval remains pending upstream review
 1. Check consistency across all eight ADRs and the architecture overview.
 2. Reconcile the existing Mind–Skill design note with the proposed decisions, keeping the Mind draft explicitly unapproved and compatibility unresolved.
 3. Verify current upstream Core, Mind and Motion contract status and record immutable references only where a reviewed/approved contract exists.
@@ -37,9 +37,9 @@ This package defines architecture direction and contract requirements. It does n
 Until the relevant upstream contracts are approved and a separate owner decision changes their status, these documents are architecture decisions and design inputs only, not externally consumable API specifications.
 
 
-## Programme alignment (snapshot v12)
+## Programme alignment (kritva-program plan register)
 
-KOS-SKILL-001 remains the only current Skill task in the repository task inventory. The following later work items are proposed in the kritva-program v12 planning snapshot and are not new IDs in this repository's `planning/TASKS.md`:
+KOS-SKILL-001 remains the only current Skill task in the repository task inventory. The following later work items are listed in the kritva-program plan register (IDs and milestones checked against baseline v18 on 2026-11-30) and are not new IDs in this repository's `planning/TASKS.md`:
 
 | Proposed programme work item | Milestone | Scope |
 |---|---|---|
@@ -48,4 +48,4 @@ KOS-SKILL-001 remains the only current Skill task in the repository task invento
 | `PROPOSED-NEW-SKILL-004` | M5 | Runtime against simulated capabilities; includes resolving the open multi-proposal scheduling contract |
 | `PROPOSED-NEW-SKILL-005` | M8 | Production readiness |
 
-Do not register these proposed work-item identifiers in `planning/TASKS.md`. Any task ID, scope, weight or milestone change requires an approved baseline amendment in kritva-program. The M1 target date of 2026-11-30 is withdrawn as a credible delivery target; KOS-SKILL-001 remains architecture documentation only, with normative schemas outstanding. A revised date must be approved and recorded by kritva-program. No M1 progress or completion is claimed.
+Do not register these proposed work-item identifiers in `planning/TASKS.md`. Any task ID, scope, weight or milestone change requires an approved baseline amendment in kritva-program. The program schedule is maintained by kritva-program in `v2/planning/milestones.json`; planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. KOS-SKILL-001 remains architecture documentation only, with normative schemas outstanding. No M1 progress or completion is claimed.

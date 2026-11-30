@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Aligned README, architecture README and task record with the repository-adopted PROPOSED ADR status and with program decisions D-159 and D-160: the Skill docs now point to kritva-program for the schedule instead of restating dates; replaced the 'snapshot v12' references with the program plan register after checking the four PROPOSED-NEW-SKILL IDs and milestones against baseline v18 on 2026-11-30. No task ID, approval, weight or credit changes (Task: KOS-SKILL-001).
+
 - Marked the eight ADRs PROPOSED, REPOSITORY-ADOPTED after pull request #25, and recorded the program decisions D-158 and D-159 (PD-022 tracks the V2-M1 reforecast); corrected a literal line break in the task record. No approval, weight or credit change (Task: KOS-SKILL-001).
 
 - Added the KOS-SKILL-001 architecture consolidation package: architecture overview, eight proposed ADRs agreed in discussion and pending repository adoption and upstream dependency register; repository adoption and normative contract work remain pending (Task: KOS-SKILL-001).
