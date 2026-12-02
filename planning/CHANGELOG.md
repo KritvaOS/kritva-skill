@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Updated the upstream dependency register: Mind is recorded at its v0.1.0 preview tag (8cc3329) and Motion at its v0.1.0 preview tag (4e072fd, contract revision 6, section 16 PROVISIONAL), both as provisional DRAFT dependencies, replacing the stale references 7569b80 and d286114 (program decisions D-182 and D-190). No approval, weight or credit change (Task: KOS-SKILL-001).
+
 - Aligned README, architecture README and task record with the repository-adopted PROPOSED ADR status and with program decisions D-159 and D-160: the Skill docs now point to kritva-program for the schedule instead of restating dates; replaced the 'snapshot v12' references with the program plan register after checking the four PROPOSED-NEW-SKILL IDs and milestones against baseline v18 on 2026-11-30. No task ID, approval, weight or credit changes (Task: KOS-SKILL-001).
 
 - Marked the eight ADRs PROPOSED, REPOSITORY-ADOPTED after pull request #25, and recorded the program decisions D-158 and D-159 (PD-022 tracks the V2-M1 reforecast); corrected a literal line break in the task record. No approval, weight or credit change (Task: KOS-SKILL-001).
