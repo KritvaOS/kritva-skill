@@ -1,6 +1,6 @@
 # Acceptance Criteria: kritva-skill
 
-Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). Criteria below are for task KOS-SKILL-001 (Skill manifest and execution contract) and are proposed until the owner approves the task. Nothing here is accepted, weighted or credited.
+Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). Criteria below are for task KOS-SKILL-001 (Skill manifest and execution contract) and are proposed until the owner approves the task. Nothing here is accepted, weighted or credited. Approval of the criteria, and of the preview-tag definition in section 3B, is a separate owner decision recorded in kritva-program; merging a change to this file does not approve them.
 
 ## 1. Purpose and scope
 
@@ -10,7 +10,15 @@ Does not own: capability implementations (kritva-sense, -motion, -mind), the con
 
 ## 2. Normative dependencies
 
-kritva-core (approved contract), kritva-mind and kritva-motion (versioned contracts). Exact versions or commit SHAs are recorded here when the contracts they refer to are approved; none are pinned yet.
+kritva-core (security interface), kritva-mind and kritva-motion (versioned contracts). Current state, as recorded in [docs/architecture/DEPENDENCY_REGISTER.md](docs/architecture/DEPENDENCY_REGISTER.md):
+
+| Dependency | Recorded reference | State |
+|---|---|---|
+| kritva-core | none | UNDEFINED: the identity and role interface has no contract, task or date |
+| kritva-mind | v0.1.0 preview tag at `8cc3329` (D-125, D-182) | DRAFT, PREVIEW-TAGGED; not approved or released |
+| kritva-motion | v0.1.0 preview tag at `4e072fd085d60cee6ef9361a64cbc716fa709db9`, contract revision 6 (D-190) | DRAFT, PREVIEW-TAGGED; section 16 PROVISIONAL |
+
+A preview tag identifies a revision and is not an upstream approval or release. Skill records these tags as provisional dependencies. An approved or released reference replaces them only with approval evidence and an immutable reference, as the register's review rule requires.
 
 ## 3. Functional criteria (KOS-SKILL-001)
 
@@ -22,6 +30,32 @@ kritva-core (approved contract), kritva-mind and kritva-motion (versioned contra
 | AC-004 | Resource use and failures are reported in defined fields. | failure-path tests |
 | AC-005 | Skill orchestrates capabilities through declared interfaces only; capability repositories never depend on Skill. | dependency review |
 | AC-006 | A proposal from another capability (for example a Mind result) is independently resolved, validated and authorized by Skill; a declined proposal executes nothing, and the execution report links back to the proposal. Design: [docs/design/MIND_SKILL_INTERFACE.md](docs/design/MIND_SKILL_INTERFACE.md) (proposed). | proposal-handling and traceability tests |
+
+## 3A. Provisional parts of the criteria
+
+The criteria above are written for the final contract. Until the upstream contracts they rely on are pinned, these parts are PROVISIONAL: they are specified, they carry no compatibility promise, and they are not frozen by a preview tag.
+
+| Criterion | PROVISIONAL part | Waiting on |
+|---|---|---|
+| AC-001 | Capability identifiers and the permission mapping in a manifest | An approved capability vocabulary (ADR-003; no catalogue exists) |
+| AC-002 | The trusted state source, freshness limits and re-evaluation triggers for preconditions | A trusted state interface and precondition vocabulary (ADR-004) |
+| AC-005 | The Motion command, query and cancel mapping | An approved Motion contract (ADR-007; Motion section 16 is PROVISIONAL) |
+| AC-006 | Principal, role and permission checks; resolving an approved release | The Core security interface (ADR-001, UNDEFINED) and the release approval registry (ADR-002, UNDEFINED) |
+
+AC-003 (lifecycle) and AC-004 (resource and failure reporting) have no upstream wait and are not provisional. Missing or unverifiable authority fails closed for new dispatch in every case.
+
+## 3B. What "contract reviewed and tagged v0.1.0" means for V2-M1-SKILL-001
+
+The V2-M1 exit condition for Skill is read as a preview, in the same way as D-182 (Mind) and D-190 (Motion). It is met when all of the following hold:
+
+1. The contract package is merged: a contract document, a manifest schema, an execution report schema, error codes and a conformance test plan covering AC-001 to AC-006. It is a specification: no runtime, and the unit, integration and regression gates stay NOT_IMPLEMENTED until KOS-SKILL-002.
+2. Every part listed in section 3A is marked PROVISIONAL in the contract itself, and the contract says that a preview tag does not freeze a PROVISIONAL section.
+3. The owner reviews the package in the interim role of D-047, and the review record says it is not independent review.
+4. A program decision approves the preview interpretation, after the contract exists.
+5. An annotated `v0.1.0` tag is created on the merge commit only after the merge and green required checks. The tag message names the completion record, the commit, the checks and the decision, and states that it is a preview of a draft contract.
+6. A completion record for V2-M1-SKILL-001 states the evidence, the deferred work (section 3A) and the approvals.
+
+The tag does not approve the contract, does not make Skill a released dependency of anything, does not claim executable Mind or Motion integration or an approved security-authority integration, and does not close the program milestone V2-M1.
 
 ## 4. Interface and API compatibility
 
@@ -53,6 +87,7 @@ As in the program standard section 1: stable task ID, merged through the approve
 ## 9. Known limitations and exclusions
 
 - No implementation exists; criteria are not yet testable by automated gates (gates listed NOT_IMPLEMENTED).
+- The parts in section 3A stay PROVISIONAL until the upstream contracts exist; Core has no registered task or date for its interface.
 - The architecture and safety reviewer roles are held by the owner on an interim basis (program decision D-047, resolving PD-007); independent review is not yet in place.
 - Licence: Apache-2.0, confirmed by the owner (program decision D-064, closing PD-013).
 
