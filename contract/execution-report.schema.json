@@ -34,7 +34,8 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 128,
-      "description": "PROVISIONAL: exact/caret/range grammar is aligned with but not jointly approved against the Mind draft."
+      "description": "PROVISIONAL: exact/caret/range grammar is aligned with but not jointly approved against the Mind draft.",
+      "pattern": "^(?:(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)|\\\\^(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)|>=(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*) <(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*))$"
     },
     "source": {
       "$ref": "#/$defs/mindProposalSource"
@@ -63,7 +64,8 @@
         "SKILL_CANCELLATION_UNCONFIRMED",
         "SKILL_RESOURCE_LIMIT_EXCEEDED",
         "SKILL_INTERNAL_ERROR"
-      ]
+      ],
+      "description": "PROPOSED candidate registry; code meanings are in ERROR_CODES.md."
     },
     "resolved_release": {
       "$ref": "#/$defs/releaseIdentity"
@@ -104,11 +106,28 @@
           "disposition_reason_code"
         ],
         "not": {
-          "required": [
-            "execution",
-            "resolved_release",
-            "release_approval_evidence_ref"
+          "anyOf": [
+            {
+              "required": [
+                "execution"
+              ]
+            },
+            {
+              "required": [
+                "resolved_release"
+              ]
+            },
+            {
+              "required": [
+                "release_approval_evidence_ref"
+              ]
+            }
           ]
+        },
+        "properties": {
+          "errors": {
+            "minItems": 1
+          }
         }
       }
     },
@@ -387,8 +406,8 @@
         "outcome": {
           "enum": [
             "NOT_DISPATCHED",
-            "SUBMITTED",
-            "ADMITTED",
+            "ACCEPTED",
+            "REJECTED",
             "RUNNING",
             "COMPLETED",
             "CANCELLED",
