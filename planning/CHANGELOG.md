@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recorded Owner approval of functional acceptance criteria AC-001 through AC-006 under kritva-program decision D-209 (2026-12-07), through pull request #34, merged at `9640ca10eb1f7871bbb820492793404c32a0e956`. Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B remains separately applicable; no runtime implementation or preview tag is authorized (Tasks: None — governance record only).
+
 - Acceptance criteria: replaced the "none are pinned yet" statement with the recorded Mind and Motion preview tags and the Core UNDEFINED state; added section 3A (parts of AC-001, AC-002, AC-005 and AC-006 that stay PROVISIONAL) and section 3B (what the V2-M1 preview tag means, as a preview in the manner of D-182 and D-190). The criteria stay proposed; approval is a separate program decision. No weight or credit change (Task: KOS-SKILL-001).
 
 - Updated the upstream dependency register: Mind is recorded at its v0.1.0 preview tag (8cc3329) and Motion at its v0.1.0 preview tag (4e072fd, contract revision 6, section 16 PROVISIONAL), both as provisional DRAFT dependencies, replacing the stale references 7569b80 and d286114 (program decisions D-182 and D-190). No approval, weight or credit change (Task: KOS-SKILL-001).
