@@ -291,6 +291,18 @@ Explicit exclusions:
 - no physical or hardware safety validation;
 - no task acceptance, milestone closure, baseline change, weight or credit.
 
+## Upstream source evidence re-checked on 2026-12-07
+
+The following current-main source snapshots were read for this draft. They are provenance references only; they are not approved compatibility pins.
+
+| Upstream | Exact source snapshot | Finding relevant to this draft |
+|---|---|---|
+| `KritvaOS/kritva-mind` | `f7160641b1096f4eb529b4f850ff2ad2bd1c132e` | `contract/README.md` still labels the Mind 0.1.0 contract PROPOSED and not accepted; the current result schema contains the expected result/request/context/status/proposal/provenance fields. |
+| `KritvaOS/kritva-motion` | `5fd4d15c38e2b926325b7f972415c7eb851c5001` | `contract/MOTION_CONTRACT.md` remains DRAFT revision 6; `motion-command.schema.json` describes `identity_assertion` as PROVISIONAL. |
+| `KritvaOS/kritva-core` | `42253f9d9a81dd0823d383895d3c3f34d9a236bd` | Core security documents explicitly state that Core does not authenticate entities and does not provide an authorization boundary. |
+
+These findings are why the Core/platform identity, Mind compatibility, Motion mapping, capability vocabulary, precondition semantics and release registry sections remain PROVISIONAL. No integration or approval is inferred from reading an upstream main branch.
+
 ## References
 
 - [ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md) — Owner-approved AC-001..AC-006 (D-209); M1 preview package conditions in section 3B (D-195).
