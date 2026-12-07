@@ -84,7 +84,7 @@ These gates remain NOT_IMPLEMENTED until the separately planned KOS-SKILL-002 im
 | 2. Every section 3A part marked PROVISIONAL in the contract; preview tag does not freeze it | **SATISFIED** in `contract/SKILL_CONTRACT.md`; no PROVISIONAL section is frozen by this preview |
 | 3. Owner package review under interim D-047 role, recorded as not independent | **RECORDED** by REV-008; review chronology and reviewed commit are preserved in section 2 |
 | 4. Program decision approving preview interpretation after package exists | **SATISFIED** by D-211, merged after PR #37 |
-| 5. Annotated `v0.1.0` preview tag on corrected merge commit, after merge and green required checks | **NOT YET DONE**; no tag is created by this record |
+| 5. Annotated `v0.1.0` preview tag on corrected merge commit, after merge and green required checks | **SATISFIED** by Owner-supplied remote tag evidence: annotated tag object `3d84269ca17bb479c6fb6443a804900ee9db63cd`, peeled target `1608385158ae478b43ed080280bffb5f4ff7e97a`; the tag annotation identifies this completion record, the target commit, required check evidence and D-211, and states that it is a preview of a draft contract |
 | 6. Completion record states evidence, deferred work and approvals | **SATISFIED** by this merged completion record (PR #38) |
 
 The preview tag must be annotated, target `1608385158ae478b43ed080280bffb5f4ff7e97a`, and its message must identify this completion record, the target commit, the required check evidence and D-211, and explicitly say that it is a preview of a draft contract. Do not create the tag before this record is merged.
@@ -120,7 +120,7 @@ Additional deferred work and limitations:
 | Specification package | Merged, draft `0.1.0-draft` |
 | Owner package review | Recorded in REV-008; interim D-047 role, not independent |
 | Preview interpretation | Approved by D-211 |
-| Skill preview tag `v0.1.0` | Not yet created |
+| Skill preview tag `v0.1.0` | Annotated tag created; tag object `3d84269ca17bb479c6fb6443a804900ee9db63cd`, peeled target `1608385158ae478b43ed080280bffb5f4ff7e97a`; remote `ls-remote` verification supplied by Owner |
 | Task acceptance / completion | Not granted |
 | Task credit | No credit awarded by this record |
 | V2-M1 milestone | Remains open; this Skill-specific record does not close the program milestone |
@@ -135,6 +135,8 @@ The final V2-M1 exit review remains governed by the program's formal exit condit
 - Owner package review: `contract/reviews/REV-008-OWNER-PACKAGE-REVIEW.md`
 - Approved criteria: `ACCEPTANCE_CRITERIA.md` sections 3A and 3B; D-209
 - Preview decision: kritva-program D-211, merge commit `f1c5daabf0b82e7bab50c5d40d2190c2072f0656`
+- Annotated preview tag evidence: Owner-supplied remote `ls-remote` verification; tag object `3d84269ca17bb479c6fb6443a804900ee9db63cd`, peeled target `1608385158ae478b43ed080280bffb5f4ff7e97a`
+- Program evidence record: kritva-program PR #260, merge commit `632eb8dad57b0547f47de15031bdcc9048595918`
 - PR #37 required workflow run IDs and outcomes: section 4
 - Program preview definition: kritva-program D-195
 
