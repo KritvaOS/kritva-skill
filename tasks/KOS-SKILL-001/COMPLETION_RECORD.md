@@ -1,6 +1,6 @@
 # V2-M1-SKILL-001 — Preview Package Completion Record
 
-**Record status:** PROPOSED — evidence record for the D-195 Skill preview path; this record is not effective until merged  
+**Record status:** MERGED — evidence record for the D-195 Skill preview path; effective as a merged record, not as task acceptance or completion  
 **Task:** `KOS-SKILL-001`  
 **Milestone:** `V2-M1` — Studio  
 **Preview package:** Skill contract `0.1.0-draft`  
@@ -85,7 +85,7 @@ These gates remain NOT_IMPLEMENTED until the separately planned KOS-SKILL-002 im
 | 3. Owner package review under interim D-047 role, recorded as not independent | **RECORDED** by REV-008; review chronology and reviewed commit are preserved in section 2 |
 | 4. Program decision approving preview interpretation after package exists | **SATISFIED** by D-211, merged after PR #37 |
 | 5. Annotated `v0.1.0` preview tag on corrected merge commit, after merge and green required checks | **NOT YET DONE**; no tag is created by this record |
-| 6. Completion record states evidence, deferred work and approvals | **THIS RECORD — PROPOSED**; this condition is met only when this record is merged |
+| 6. Completion record states evidence, deferred work and approvals | **SATISFIED** by this merged completion record (PR #38) |
 
 The preview tag must be annotated, target `1608385158ae478b43ed080280bffb5f4ff7e97a`, and its message must identify this completion record, the target commit, the required check evidence and D-211, and explicitly say that it is a preview of a draft contract. Do not create the tag before this record is merged.
 
