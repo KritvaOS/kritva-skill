@@ -1,6 +1,6 @@
 # Acceptance Criteria: kritva-skill
 
-Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). Criteria below are for task KOS-SKILL-001 (Skill manifest and execution contract) and are proposed until the owner approves the task. Nothing here is accepted, weighted or credited. Approval of the criteria, and of the preview-tag definition in section 3B, is a separate owner decision recorded in kritva-program; merging a change to this file does not approve them.
+Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). The functional criteria AC-001 through AC-006 in section 3 are Owner-approved normative acceptance criteria for `KOS-SKILL-001`, by program decision D-209 (2026-12-07), exactly as written at the reviewed revision. This approves the criteria only; it does not accept or complete the task, award weight or credit, or constitute a release. Section 3B remains governed separately by D-195 and the preview process recorded there. The remaining specification, provisional-dependency, evidence and completion requirements in this document continue to apply.
 
 ## 1. Purpose and scope
 
@@ -20,7 +20,7 @@ kritva-core (security interface), kritva-mind and kritva-motion (versioned contr
 
 A preview tag identifies a revision and is not an upstream approval or release. Skill records these tags as provisional dependencies. An approved or released reference replaces them only with approval evidence and an immutable reference, as the register's review rule requires.
 
-## 3. Functional criteria (KOS-SKILL-001)
+## 3. Functional criteria (KOS-SKILL-001; Owner-approved under D-209)
 
 | ID | Criterion (testable) | Verified by |
 |---|---|---|
