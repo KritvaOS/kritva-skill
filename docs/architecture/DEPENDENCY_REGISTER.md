@@ -54,3 +54,12 @@ Fail closed for new command dispatch when authority cannot be verified. Do not i
 A preview tag identifies a revision for the V2-M1 exit condition. It is not an upstream approval or release and does not satisfy the closure conditions in section 2. Skill records the tagged commits as provisional dependencies and keeps rule 5: no claim of executable Mind or Motion integration, and no claim of an approved security-authority integration, while Motion section 16 is PROVISIONAL and the Core interface is UNDEFINED.
 
 Updating a dependency to APPROVED requires evidence and an immutable reference; an owner discussion or draft synchronization alone is insufficient.
+
+
+## Source snapshot check (2026-12-07)
+
+- Mind draft source re-read at `f7160641b1096f4eb529b4f850ff2ad2bd1c132e`.
+- Motion draft source re-read at `5fd4d15c38e2b926325b7f972415c7eb851c5001`.
+- Core security boundary documents re-read at `42253f9d9a81dd0823d383895d3c3f34d9a236bd`.
+
+These are review snapshots only, not approved compatibility pins. Core does not currently provide the trusted identity/role interface required by this design; Mind and Motion remain draft upstream contracts.

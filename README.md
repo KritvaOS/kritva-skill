@@ -12,7 +12,8 @@
 | Lifecycle Status | PLANNING (governance baseline only) |
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
-| Architecture | proposed architecture decisions; consolidation package repository-adopted as PROPOSED, normative contract approval pending upstream review ([docs/architecture/](docs/architecture/)) |
+| Architecture | proposed architecture decisions; repository-adopted as PROPOSED ([docs/architecture/](docs/architecture/)) |
+| Contract Specification | PROPOSED 0.1.0-draft; not approved or released ([contract/](contract/)) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) and [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) |
 | Acceptance Criteria | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) |
@@ -23,13 +24,13 @@ This README follows the Kritva README standard ([`common/readme/README_STANDARD.
 
 ## 1. Purpose and Scope
 
-Kritva Skill is the part of Kritva OS V2 that will own the Skill manifest and execution contract. Today this repository only plans that work.
+Kritva Skill is the part of Kritva OS V2 that will own the Skill manifest and execution contract. This repository now contains a PROPOSED contract specification draft; it still has no runtime implementation.
 
 **This repository owns** (as planned): the Skill manifest and execution contract: skill identity and version, declared capabilities, input and output schema, preconditions, lifecycle, resource and failure reporting.
 
 **This repository does not own**: capability implementations (kritva-sense, -motion, -mind), the control plane (kritva-raas), and the platform foundation (kritva-core).
 
-**Implementation state.** IMPLEMENTED: governance baseline and repository checks. ARCHITECTURE: eight PROPOSED ADRs, repository-adopted through pull request #25 with normative contract approval pending upstream review, are consolidated under [docs/architecture/](docs/architecture/). NOT YET IMPLEMENTED: normative manifest/execution schemas, runtime, source code, contract tests, unit/integration/regression gates and release. KOS-SKILL-001 is IN_PROGRESS; its acceptance criteria remain proposed and no programme credit is implied. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
+**Implementation state.** IMPLEMENTED: governance baseline and repository checks. ARCHITECTURE: eight PROPOSED ADRs, repository-adopted through pull request #25, are consolidated under [docs/architecture/](docs/architecture/). SPECIFICATION: a draft 0.1.0 package now exists under [contract/](contract/), including manifest and execution-report schemas, error-code candidates and a conformance test plan; it is PROPOSED, not approved or released. NOT IMPLEMENTED: runtime, validator, source code, contract test implementation, unit/integration/regression gates and release. KOS-SKILL-001 is IN_PROGRESS; AC-001..AC-006 are Owner-approved under D-209, but task acceptance and programme credit are separate. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
 
 ## 2. Position in the KritvaOS Ecosystem
 
@@ -37,7 +38,7 @@ Kritva Skill is one of the capability repositories planned for Kritva OS V2, nex
 
 ## 3. Architecture
 
-The proposed architecture package is under [docs/architecture/](docs/architecture/). It records eight ADRs, repository-adopted as PROPOSED through pull request #25; they are not yet normative or externally consumable interfaces. KOS-SKILL-001 remains IN_PROGRESS; its acceptance criteria are still proposed. Normative schemas, upstream compatibility pins, implementation and conformance tests remain outstanding. Interfaces are contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Manifest conformance is a software property and does not show that an executed Skill is safe on a robot.
+The proposed architecture package is under [docs/architecture/](docs/architecture/). It records eight ADRs, repository-adopted as PROPOSED through pull request #25. The draft specification package is under [contract/](contract/); it is not an approved or released interface. AC-001..AC-006 are Owner-approved under D-209; KOS-SKILL-001 remains IN_PROGRESS. Upstream compatibility approvals, runtime implementation and conformance test implementation remain outstanding. Interfaces are contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Manifest conformance is a software property and does not show that an executed Skill is safe on a robot.
 
 ## 4. Documents to Read First
 
@@ -46,16 +47,17 @@ Role first, then the status the document declares. A label is a role, not an app
 | # | Document | Label, status | What it answers |
 |---|---|---|---|
 | 1 | [AGENTS.md](AGENTS.md) | AUTHORITATIVE for the rules for agents and contributors in this repository; in force | Scope, boundaries, commits, tests, tags |
-| 2 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE for the acceptance criteria of KOS-SKILL-001; PROPOSED (not accepted, weighted or credited) | What the first task must satisfy |
-| 3 | [docs/architecture/README.md](docs/architecture/README.md) | PROPOSED architecture consolidation package; owner decisions recorded; repository-adopted, normative contract approval pending upstream review | Architecture decisions and dependencies |
-| 4 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (proposed registry, PD-004) | Which tasks exist and their status |
-| 5 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
-| 6 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
-| 7 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
-| 8 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
-| 9 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
-| 10 | [CONTRIBUTING.md](CONTRIBUTING.md) | AUTHORITATIVE for contribution steps | How to contribute |
-| 11 | [SECURITY.md](SECURITY.md) | AUTHORITATIVE for vulnerability reporting (route tested 18 October 2026, owner-attested) | How to report a vulnerability |
+| 2 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE; AC-001..AC-006 Owner-approved under D-209; task acceptance/weight/credit remain separate | What the first task must satisfy |
+| 3 | [docs/architecture/README.md](docs/architecture/README.md) | PROPOSED architecture consolidation package; repository-adopted | Architecture decisions and dependencies |
+| 4 | [contract/README.md](contract/README.md) | PROPOSED 0.1.0-draft specification package; not approved or released | Draft contract document, schemas, error codes and conformance plan |
+| 5 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (proposed registry, PD-004) | Which tasks exist and their status |
+| 6 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
+| 7 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
+| 8 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
+| 9 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
+| 10 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
+| 11 | [CONTRIBUTING.md](CONTRIBUTING.md) | AUTHORITATIVE for contribution steps | How to contribute |
+| 12 | [SECURITY.md](SECURITY.md) | AUTHORITATIVE for vulnerability reporting (route tested 18 October 2026, owner-attested) | How to report a vulnerability |
 
 ## 5. Repository Structure and File Responsibilities
 
@@ -64,12 +66,13 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | Path | Content | Label, status | Notes |
 |---|---|---|---|
 | [planning/](planning/) | Tasks, milestones, milestone status, review checklist, commit step, changelog | MIXED: planning records | Governs execution and acceptance |
-| [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | Criteria and test gates for KOS-SKILL-001 | AUTHORITATIVE; PROPOSED | Accepted criteria are never edited; a change is a new version |
+| [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | Criteria and test gates for KOS-SKILL-001 | AUTHORITATIVE; AC-001..AC-006 approved under D-209 | Accepted criteria are never edited; a change is a new version |
 | [scripts/](scripts/) | `docs_check.py` (link check), `pipeline/pr_gate.py` (PR gate), `security/` (commit checkers), `check_readme.py` (README check) | INPUT; IMPLEMENTED | `pipeline/` and `security/` are protected paths of the gate |
-| [tests/](tests/) | `commit_message_check/` (commit checker tests) and `readme_check/` (README checker tests) | EVIDENCE; IMPLEMENTED | Tests of the checkers only; no test of the contract exists |
+| [tests/](tests/) | `commit_message_check/` (commit checker tests) and `readme_check/` (README checker tests) | EVIDENCE; IMPLEMENTED | Tests of the checkers only; no contract conformance tests are implemented |
 | [.github/](.github/) | CODEOWNERS, pull request template, `kritva-gate.json` and four workflows | AUTHORITATIVE | `kritva-gate.json` configures the PR gate |
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
-| [docs/architecture/](docs/architecture/) | Architecture overview, eight ADRs and upstream dependency register | PROPOSED; repository-adopted, normative contract approval pending upstream review | Architecture baseline candidate |
+| [docs/architecture/](docs/architecture/) | Architecture overview, eight ADRs and upstream dependency register | PROPOSED; repository-adopted | Architecture baseline candidate |
+| [contract/](contract/) | Draft contract, manifest/report schemas, error-code candidates and conformance test plan | PROPOSED 0.1.0-draft; not approved or released | Specification artifacts only; no runtime or test implementation |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Rules, contribution steps, security policy, licence | AUTHORITATIVE | |
 | `src/`, `include/`, `status/`, `examples/` | Source, interfaces, status report, examples | NOT YET IMPLEMENTED (absent) | Added only when a real task needs them |
 
@@ -94,11 +97,11 @@ make check-readme   # check: structural check of this README only
 | Dependency | Direction | Kind | Contract | State |
 |---|---|---|---|---|
 | kritva-core | upstream | planned contract use; no Git submodule, build or runtime link | trusted identity/role interface | UNDEFINED: no approved contract version or immutable reference is pinned |
-| kritva-mind | upstream | planned contract use; no Git submodule, build or runtime link | versioned Mind result/proposal contract | DRAFT: `0.1.0-draft`, source commit `7569b80`; not approved or normative |
-| kritva-motion | upstream | planned contract use; no Git submodule, build or runtime link | versioned Motion command/lifecycle contract | DRAFT: source commit `d286114`; not approved or normative |
+| kritva-mind | upstream | planned contract use; no Git submodule, build or runtime link | versioned Mind result/proposal contract | DRAFT: `0.1.0-draft`, source snapshot checked 2026-12-07 at `f7160641b1096f4eb529b4f850ff2ad2bd1c132e`; not approved or normative |
+| kritva-motion | upstream | planned contract use; no Git submodule, build or runtime link | versioned Motion command/lifecycle contract | DRAFT revision 6, source snapshot checked 2026-12-07 at `5fd4d15c38e2b926325b7f972415c7eb851c5001`; not approved or normative |
 | public platform integration boundary | peer interface | contract-only; no private implementation dependency | public platform integration API | UNDEFINED: no approved public interface contract is established |
 
-The Mind and Motion references above pin the reviewed source snapshots for traceability only; both contracts remain DRAFT and are not approved runtime dependencies. Identity/Core, public platform integration, registry, capability vocabulary and precondition interfaces remain UNDEFINED. Per-dispatch identity and registry checks make those services runtime availability dependencies; freshness, cache and timeout policy remain open in [DEPENDENCY_REGISTER.md](docs/architecture/DEPENDENCY_REGISTER.md). Five kinds of relationship are kept apart: program ordering, Git submodule, source or build dependency, runtime integration, and governance or status reporting. A PLANNED dependency is not an integration that exists.
+The Mind and Motion source SHAs above are audit snapshots only; both contracts remain DRAFT and are not approved runtime dependencies. Core security documentation was re-read at `42253f9d9a81dd0823d383895d3c3f34d9a236bd` on 2026-12-07 and explicitly states that Core does not authenticate entities or provide authorization. Identity/roles, public platform integration, registry, capability vocabulary and precondition interfaces remain UNDEFINED. Per-dispatch identity and registry checks make those services runtime availability dependencies; freshness, cache and timeout policy remain open in [DEPENDENCY_REGISTER.md](docs/architecture/DEPENDENCY_REGISTER.md). Five kinds of relationship are kept apart: program ordering, Git submodule, source or build dependency, runtime integration, and governance or status reporting. A PLANNED dependency is not an integration that exists.
 
 ## 8. Milestones and Implementation Plan
 
@@ -107,18 +110,18 @@ Proposed milestone outcomes below; the dates live only in kritva-program `v2/pla
 | ID | Program milestone | Status recorded here | Outcome (proposed) |
 |---|---|---|---|
 | V2-M0-SKILL-001 | V2-M0 FOUNDATION | IN_REVIEW (this change) | Repository governance baseline merged: acceptance criteria, CI checks, CODEOWNERS, AGENTS.md. |
-| V2-M1-SKILL-001 | V2-M1 STUDIO | PROPOSED | Architecture baseline and normative manifest/execution-contract schemas (schemas are not yet produced). |
+| V2-M1-SKILL-001 | V2-M1 STUDIO | PROPOSED | Architecture baseline and PROPOSED 0.1.0-draft contract package (schemas and plan exist; no runtime, validation implementation or M1 closure). |
 | PROPOSED-NEW-SKILL-002 | V2-M2 BUILD & ARTIFACT | PROPOSED programme work item | Build and package. |
 | PROPOSED-NEW-SKILL-003 | V2-M3 CONTROL PLANE | PROPOSED programme work item | Control Plane registration through an approved public interface. |
 | PROPOSED-NEW-SKILL-004 | V2-M5 EXECUTION | PROPOSED programme work item | Runtime against simulated capabilities; resolve multi-proposal scheduling. |
 | PROPOSED-NEW-SKILL-005 | V2-M8 PRODUCTION | PROPOSED programme work item | Production readiness. |
 
-The dates are in kritva-program `v2/planning/milestones.json` only, reached through the pointer in [planning/MILESTONE.md](planning/MILESTONE.md); this repository does not copy them. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. The package is architecture documentation only and normative schemas remain outstanding. No M1 progress or completion is claimed. The status table is "as of the governance baseline commit" and may lag the repository (it shows the governance baseline as IN_REVIEW although the baseline change has since been merged). A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it, and no completion record exists.
+The dates are in kritva-program `v2/planning/milestones.json` only, reached through the pointer in [planning/MILESTONE.md](planning/MILESTONE.md); this repository does not copy them. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. The package includes a draft specification; upstream compatibility approvals and implementation remain outstanding. No M1 progress or completion is claimed. The status table is "as of the governance baseline commit" and may lag the repository (it shows the governance baseline as IN_REVIEW although the baseline change has since been merged). A milestone closes only through an approved `COMPLETION_RECORD.md`; a tag or a merge does not close it, and no completion record exists.
 
 ## 9. Tasks and Acceptance Criteria
 
 - **Where tasks live.** [planning/TASKS.md](planning/TASKS.md) lists the tasks (registry type `repo-tasks-md`, prefix `KOS-SKILL`); the proposed task registry is program decision PD-004. Tasks are planning inventory with no weight and no credit until a separately approved baseline amendment. The v12 snapshot's `PROPOSED-NEW-SKILL-002` through `PROPOSED-NEW-SKILL-005` are programme planning work items only; do not add them to `planning/TASKS.md`. Any ID, scope, weight or milestone change requires a kritva-program baseline amendment.
-- **Acceptance.** [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) holds the criteria and test gates; they are proposed until the owner approves the task. Unimplemented gates are reported as NOT_IMPLEMENTED and are never counted as a pass. [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) is the review list.
+- **Acceptance.** [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) holds the criteria and test gates; AC-001..AC-006 are Owner-approved under D-209. Criteria approval is not task acceptance or credit. Unimplemented gates are reported as NOT_IMPLEMENTED and are never counted as a pass. [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) is the review list.
 - Work is not accepted because a commit or merged pull request exists, a check is green or a milestone says it is proposed. Interface and boundary changes, safety and security behaviour and dependency changes need human review ([AGENTS.md](AGENTS.md)).
 
 ## 10. Status Reporting and Program Integration
@@ -155,7 +158,7 @@ CI runs four workflows. `make check` is a local command and is not the same as C
 | `make lint`, `make test-unit`, `make test-integration`, `make test-regression`, `make test`, `make acceptance` | placeholder | print NOT_IMPLEMENTED and exit 3: they check nothing and are never a pass |
 | `python3 scripts/security/check_commit_format.py --range origin/main..HEAD` | check | the commit format of the commits on a branch (the PR gate runs the same check as rule R01) |
 
-There is nothing to build and no test of the contract, because there is no contract yet. A passing `make check` shows only that the listed files exist and that the commit checker's own tests pass. It does not show that a design is right, that a gate is closed or that anything is safe. `.github/kritva-gate.json` declares three required checks (`secret-scan`, `commit-message-check` and `pr-acceptance-gate`); that list is the gate's own declaration, not the branch ruleset. [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) now name the same three. The owner decided that `pr-acceptance-gate` is a required check in the `main` ruleset (PD-018, D-061); the owner states that it has been added to the `main` ruleset (D-069); that is OWNER-ATTESTED and not independently verified from this README.
+The contract specification draft exists under `contract/`, but there is no runtime, validator or contract test implementation. A passing `make check` shows only that the listed files exist and that the commit checker's own tests pass. It does not show that a design is right, that a gate is closed or that anything is safe. `.github/kritva-gate.json` declares three required checks (`secret-scan`, `commit-message-check` and `pr-acceptance-gate`); that list is the gate's own declaration, not the branch ruleset. [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) now name the same three. The owner decided that `pr-acceptance-gate` is a required check in the `main` ruleset (PD-018, D-061); the owner states that it has been added to the `main` ruleset (D-069); that is OWNER-ATTESTED and not independently verified from this README.
 
 ## 12. Git Workflow and Review
 
@@ -172,7 +175,7 @@ No implementation and no safety case exist at this planning stage: the repositor
 
 ## 14. Release and Versioning
 
-No release exists and no version is defined. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
+No release exists. The contract document and schemas are drafts at `0.1.0-draft`; no Skill artifact release version or release tag is established. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
 
 ## 15. Ownership and Escalation
 

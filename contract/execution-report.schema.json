@@ -1,0 +1,719 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:skill:contract:execution-report:0.1.0-draft",
+  "title": "Kritva Skill execution report 0.1.0-draft",
+  "description": "PROPOSED KOS-SKILL-001 report shape. It records one considered Mind proposal, including DECLINED proposals. Provisional sections are annotated in the contract and this schema; the schema is not an approved upstream interface.",
+  "type": "object",
+  "required": [
+    "report_id",
+    "contract_version",
+    "created_at",
+    "requested_skill_id",
+    "source",
+    "disposition",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requested_skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z0-9_]{1,32}){0,3}$"
+    },
+    "requested_version_constraint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "PROVISIONAL: exact/caret/range grammar is aligned with but not jointly approved against the Mind draft.",
+      "pattern": "^(?:(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)|\\\\^(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)|>=(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*) <(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*)\\\\.(?:0|[1-9]\\\\d*))$"
+    },
+    "source": {
+      "$ref": "#/$defs/mindProposalSource"
+    },
+    "disposition": {
+      "enum": [
+        "CLEARED",
+        "DECLINED"
+      ]
+    },
+    "disposition_reason_code": {
+      "enum": [
+        "SKILL_MANIFEST_INVALID",
+        "SKILL_RESULT_MALFORMED",
+        "SKILL_CONTRACT_INCOMPATIBLE",
+        "SKILL_RESULT_STATUS",
+        "SKILL_UNRESOLVED",
+        "SKILL_VERSION_UNAVAILABLE",
+        "SKILL_CAPABILITY_UNAVAILABLE",
+        "SKILL_PARAMETERS_INVALID",
+        "SKILL_PRECONDITION_UNMET",
+        "SKILL_INPUT_STALE",
+        "SKILL_NOT_AUTHORIZED",
+        "SKILL_OPERATION_REJECTED",
+        "SKILL_OPERATION_FAILED",
+        "SKILL_CANCELLATION_UNCONFIRMED",
+        "SKILL_RESOURCE_LIMIT_EXCEEDED",
+        "SKILL_INTERNAL_ERROR"
+      ],
+      "description": "PROPOSED candidate registry; code meanings are in ERROR_CODES.md."
+    },
+    "resolved_release": {
+      "$ref": "#/$defs/releaseIdentity"
+    },
+    "release_approval_evidence_ref": {
+      "type": "string",
+      "format": "uri",
+      "description": "PROVISIONAL: opaque evidence reference to an approval record for the exact release identity."
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/error"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "DECLINED"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "required": [
+          "disposition_reason_code"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "execution"
+              ]
+            },
+            {
+              "required": [
+                "resolved_release"
+              ]
+            },
+            {
+              "required": [
+                "release_approval_evidence_ref"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "CLEARED"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "required": [
+          "resolved_release",
+          "release_approval_evidence_ref",
+          "execution"
+        ],
+        "not": {
+          "required": [
+            "disposition_reason_code"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "digest": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha-256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "mindProposalSource": {
+      "type": "object",
+      "required": [
+        "kind",
+        "mind_contract_version",
+        "result_id",
+        "request_id",
+        "context_ref",
+        "proposal_id",
+        "mind_result_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "MIND"
+        },
+        "mind_contract_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+        },
+        "result_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "context_ref": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "PROVISIONAL opaque Mind context reference; exact structure follows the jointly reviewed Mind contract."
+        },
+        "proposal_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "mind_result_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "x-kritva-provisional": [
+        "Mind result field mapping",
+        "Mind contract version compatibility",
+        "context_ref representation"
+      ]
+    },
+    "releaseIdentity": {
+      "type": "object",
+      "required": [
+        "skill_id",
+        "skill_version",
+        "manifest_digest",
+        "package_digest",
+        "source_revision",
+        "release_reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "skill_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z0-9_]{1,32}){0,3}$"
+        },
+        "skill_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+        },
+        "manifest_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "package_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "release_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "authorizationCheck": {
+      "type": "object",
+      "required": [
+        "stage",
+        "decision",
+        "checked_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": [
+            "PROPOSAL",
+            "START",
+            "DISPATCH"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "ALLOW",
+            "DENY",
+            "UNKNOWN"
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authority_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "permission_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "scope_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "reason_code": {
+          "enum": [
+            "SKILL_MANIFEST_INVALID",
+            "SKILL_RESULT_MALFORMED",
+            "SKILL_CONTRACT_INCOMPATIBLE",
+            "SKILL_RESULT_STATUS",
+            "SKILL_UNRESOLVED",
+            "SKILL_VERSION_UNAVAILABLE",
+            "SKILL_CAPABILITY_UNAVAILABLE",
+            "SKILL_PARAMETERS_INVALID",
+            "SKILL_PRECONDITION_UNMET",
+            "SKILL_INPUT_STALE",
+            "SKILL_NOT_AUTHORIZED",
+            "SKILL_OPERATION_REJECTED",
+            "SKILL_OPERATION_FAILED",
+            "SKILL_CANCELLATION_UNCONFIRMED",
+            "SKILL_RESOURCE_LIMIT_EXCEEDED",
+            "SKILL_INTERNAL_ERROR"
+          ]
+        }
+      },
+      "x-kritva-provisional": [
+        "principal/role assertion source",
+        "permission vocabulary",
+        "scope grammar",
+        "authority evidence reference"
+      ]
+    },
+    "preconditionResult": {
+      "type": "object",
+      "required": [
+        "precondition_id",
+        "outcome",
+        "evaluated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "precondition_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "outcome": {
+          "enum": [
+            "SATISFIED",
+            "NOT_SATISFIED",
+            "UNKNOWN"
+          ]
+        },
+        "evaluated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "reason_code": {
+          "enum": [
+            "SKILL_PRECONDITION_UNMET",
+            "SKILL_INPUT_STALE"
+          ]
+        }
+      },
+      "x-kritva-provisional": [
+        "check vocabulary",
+        "trusted state evidence",
+        "freshness semantics"
+      ]
+    },
+    "operationOutcome": {
+      "type": "object",
+      "required": [
+        "step_id",
+        "operation_ref",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "operation_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "request_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "command_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "outcome": {
+          "enum": [
+            "NOT_DISPATCHED",
+            "ACCEPTED",
+            "REJECTED",
+            "RUNNING",
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED",
+            "UNRESOLVED"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "x-kritva-provisional": [
+        "Motion command mapping",
+        "Motion lifecycle mapping",
+        "query/cancel semantics",
+        "idempotency/correlation"
+      ]
+    },
+    "resourceRecord": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "classification",
+        "unit",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "classification": {
+          "enum": [
+            "MEASURED",
+            "ESTIMATED",
+            "DECLARED_LIMIT",
+            "UNAVAILABLE"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "evidence_ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "measured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "UNAVAILABLE"
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "enum": [
+                  "MEASURED",
+                  "ESTIMATED",
+                  "DECLARED_LIMIT"
+                ]
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eventHistory": {
+      "type": "object",
+      "required": [
+        "reference",
+        "digest",
+        "first_sequence",
+        "last_sequence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "first_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last_sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "outputReference": {
+      "type": "object",
+      "required": [
+        "reference",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "SKILL_MANIFEST_INVALID",
+            "SKILL_RESULT_MALFORMED",
+            "SKILL_CONTRACT_INCOMPATIBLE",
+            "SKILL_RESULT_STATUS",
+            "SKILL_UNRESOLVED",
+            "SKILL_VERSION_UNAVAILABLE",
+            "SKILL_CAPABILITY_UNAVAILABLE",
+            "SKILL_PARAMETERS_INVALID",
+            "SKILL_PRECONDITION_UNMET",
+            "SKILL_INPUT_STALE",
+            "SKILL_NOT_AUTHORIZED",
+            "SKILL_OPERATION_REJECTED",
+            "SKILL_OPERATION_FAILED",
+            "SKILL_CANCELLATION_UNCONFIRMED",
+            "SKILL_RESOURCE_LIMIT_EXCEEDED",
+            "SKILL_INTERNAL_ERROR"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "WARNING",
+            "ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "detail": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "lifecycle_state",
+        "ended_at",
+        "termination_status",
+        "authorization_checks",
+        "precondition_results",
+        "operations",
+        "resource_usage",
+        "event_history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lifecycle_state": {
+          "enum": [
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED"
+          ]
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "termination_status": {
+          "enum": [
+            "CONFIRMED",
+            "UNRESOLVED",
+            "NOT_REQUESTED"
+          ]
+        },
+        "authorization_checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/authorizationCheck"
+          }
+        },
+        "precondition_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/preconditionResult"
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operationOutcome"
+          }
+        },
+        "resource_usage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resourceRecord"
+          }
+        },
+        "event_history": {
+          "$ref": "#/$defs/eventHistory"
+        },
+        "output": {
+          "$ref": "#/$defs/outputReference"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "lifecycle_state": {
+                "const": "CANCELLED"
+              }
+            },
+            "required": [
+              "lifecycle_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "termination_status": {
+                "const": "CONFIRMED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lifecycle_state": {
+                "const": "FAILED"
+              }
+            },
+            "required": [
+              "lifecycle_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "termination_status"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@
 This package consolidates the eight architecture decisions made by the project owner. It is the proposed architecture baseline for repository review; it is not a released contract, implementation, acceptance record, milestone closure or programme-credit claim.
 
 ## Documents
+- [Draft contract package](../../contract/README.md) — contract 0.1.0-draft, manifest and execution-report schemas, draft error codes and conformance test plan; PROPOSED, not approved or released
 - [ARCHITECTURE.md](ARCHITECTURE.md) — system context, responsibilities, trust boundaries and execution flow
 - [DEPENDENCY_REGISTER.md](DEPENDENCY_REGISTER.md) — upstream contract dependencies, current evidence and closure conditions
 - [ADR-001](ADR-001-authorization.md) — role-based authorization
@@ -34,7 +35,7 @@ This package defines architecture direction and contract requirements. It does n
 6. Run repository checks and record results on the exact PR head.
 7. Obtain approvals required by current programme repository-pipeline rules.
 
-Until the relevant upstream contracts are approved and a separate owner decision changes their status, these documents are architecture decisions and design inputs only, not externally consumable API specifications.
+Until the relevant upstream contracts are approved and a separate owner decision changes their status, the ADRs remain architecture decisions and design inputs, not externally consumable API specifications. The draft contract package in `contract/` is a separate specification draft under D-195; it is not an approved interface, runtime or release.
 
 
 ## Programme alignment (kritva-program plan register)

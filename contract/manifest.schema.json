@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:skill:contract:manifest:0.1.0-draft",
+  "title": "Kritva Skill manifest 0.1.0-draft",
+  "description": "PROPOSED KOS-SKILL-001 manifest shape. This is a draft specification schema, not an approved or released interface. Capability identifiers and permission mappings, precondition check vocabulary and identity/authorization fields are explicitly provisional.",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "skill_version",
+    "contract_version",
+    "summary",
+    "capabilities",
+    "input_schema",
+    "output_schema",
+    "preconditions",
+    "permission_requirements",
+    "resource_limits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z0-9_]{1,32}){0,3}$",
+      "description": "Stable logical Skill identity. Proposed grammar aligned with the current Mind draft; joint review remains required."
+    },
+    "skill_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "SemVer MAJOR.MINOR.PATCH for one Skill artifact release; not the Skill contract version."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$",
+      "description": "SemVer of the Skill contract followed by this manifest; draft versions may carry a prerelease label."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "capability_id",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "PROVISIONAL: identifier grammar and approved vocabulary are not yet defined."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+            "description": "PROVISIONAL: capability-definition version semantics await the approved vocabulary."
+          },
+          "required_permission_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "PROVISIONAL: capability-to-permission mapping; values are not a permission authority."
+          }
+        },
+        "x-kritva-provisional": [
+          "capability_id",
+          "version",
+          "required_permission_ids"
+        ]
+      }
+    },
+    "input_schema": {
+      "$ref": "#/$defs/embeddedObjectSchema",
+      "description": "JSON Schema Draft 2020-12 defining invocation parameters."
+    },
+    "output_schema": {
+      "$ref": "#/$defs/embeddedObjectSchema",
+      "description": "JSON Schema Draft 2020-12 defining successful output."
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/precondition"
+      },
+      "description": "Skill-owned checks; check vocabulary, trusted state source and freshness semantics are PROVISIONAL."
+    },
+    "permission_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/permissionRequirement"
+      },
+      "description": "PROVISIONAL: permission identifier, operation and scope syntax require an approved platform trust contract."
+    },
+    "resource_limits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceLimit"
+      },
+      "description": "Declared limits; each numeric value has an explicit unit."
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Reserved for namespaced extension data. Extensions do not grant authority or override required checks."
+    }
+  },
+  "$defs": {
+    "embeddedObjectSchema": {
+      "type": "object",
+      "required": [
+        "$schema",
+        "$id",
+        "type"
+      ],
+      "properties": {
+        "$schema": {
+          "const": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "$id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "type": {
+          "const": "object"
+        }
+      },
+      "additionalProperties": true,
+      "description": "The embedded value MUST separately validate as a JSON Schema Draft 2020-12 schema."
+    },
+    "precondition": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "required",
+        "check"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "check": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "PROVISIONAL opaque vocabulary payload. It MUST NOT be evaluated until a governed precondition vocabulary and trusted state interface are approved."
+        }
+      },
+      "x-kritva-provisional": [
+        "check vocabulary",
+        "trusted state binding"
+      ]
+    },
+    "permissionRequirement": {
+      "type": "object",
+      "required": [
+        "permission_id",
+        "operation",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "permission_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "x-kritva-provisional": [
+        "permission_id vocabulary",
+        "operation semantics",
+        "scope grammar",
+        "principal/role mapping"
+      ]
+    },
+    "resourceLimit": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "maximum",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        },
+        "maximum": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    }
+  }
+}

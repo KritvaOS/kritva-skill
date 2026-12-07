@@ -4,7 +4,7 @@ Status: IN_PROGRESS. Milestone: V2-M1-SKILL-001. The eight architecture decision
 
 ## Start
 
-The owner (Dinesh) instructed in chat on 2026-11-03 to start the groundwork. That is the owner's chat instruction, not a separate approval record: the task criteria, the design note and any contract artifact remain proposed. This repository reports facts; the program repository decides baseline, weights, approvals and gates.
+The owner (Dinesh) instructed in chat on 2026-11-03 to start the groundwork. That start instruction was not a task-acceptance record. AC-001 through AC-006 were subsequently Owner-approved under D-209; the design note and contract package remain PROPOSED drafts. This repository reports facts; the program repository decides baseline, weights, task acceptance, approvals and gates.
 
 ## Scope
 
@@ -16,17 +16,19 @@ The joint Mind and Skill contract review is blocked until Skill has a manifest a
 
 ## Work so far
 
+- [Draft specification package](../../contract/README.md): contract 0.1.0-draft, manifest schema, execution-report schema, candidate error-code registry and conformance test plan. Package is PROPOSED, not approved or released; the sections listed in ACCEPTANCE_CRITERIA.md 3A remain PROVISIONAL under D-195.
+
 - [Design note, proposed](../../docs/design/MIND_SKILL_INTERFACE.md): answers to Mind's seven questions; reconciled with the proposed architecture decisions agreed in discussion, but remains a draft input.
 - [Architecture consolidation package](../../docs/architecture/README.md): architecture overview, ADR-001 through ADR-008 and upstream dependency register; repository-adopted as PROPOSED (pull request #25, D-158), normative contract approval pending upstream review.
 
 ## Not done
 
-- No manifest schema, no execution-contract schema, no tests; `make test-unit`, `make test-integration` and `make test-regression` are NOT_IMPLEMENTED.
-- No Mind, Motion or Core contract version is pinned.
+- No runtime, manifest validator or automated contract tests exist. Draft manifest and execution-report schemas and a conformance test plan now exist under `contract/`; the package remains PROPOSED and is not yet approved or released. `make test-unit`, `make test-integration` and `make test-regression` remain NOT_IMPLEMENTED.
+- No approved normative Mind, Motion or Core contract version is pinned. Mind and Motion have M1 preview references only; Core has no approved identity/role interface.
 - The architecture package was merged by the owner (pull request #25) under the interim reviewer roles of program decision D-047, so owner review is not independent review. Review by the upstream contract owners is outstanding.
 
 ## Programme alignment and schedule
 
 The kritva-program plan register (IDs and milestones checked against baseline v18 on 2026-11-30) lists proposed future Skill work items: `PROPOSED-NEW-SKILL-002` (M2 build/package), `PROPOSED-NEW-SKILL-003` (M3 Control Plane registration), `PROPOSED-NEW-SKILL-004` (M5 runtime against simulated capabilities), and `PROPOSED-NEW-SKILL-005` (M8 production readiness). These are not registered as task IDs in this repository's `planning/TASKS.md`; any addition or change requires a kritva-program baseline amendment.
 
-The program schedule is maintained by kritva-program in `v2/planning/milestones.json`; refer to the program milestone plan for current owner-approved planning dates and schedule decisions. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. This task is currently architecture documentation only; normative schemas remain outstanding. No M1 progress or completion is claimed.
+The program schedule is maintained by kritva-program in `v2/planning/milestones.json`; refer to the program milestone plan for current owner-approved planning dates and schedule decisions. Planning dates are not delivery commitments. D-159 withdrew confidence in the previous V2-M1 target and D-160 (PD-022) later approved a replacement schedule. This task remains IN_PROGRESS. A draft specification package now exists; upstream contract approvals, Owner review, the later D-195 program decision and any preview tag remain outstanding. No M1 progress or completion is claimed.
