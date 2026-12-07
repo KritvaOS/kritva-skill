@@ -81,7 +81,7 @@ No test may replace a missing upstream contract with a mock that is then reporte
 - **AC-003:** CT-010 through CT-013.
 - **AC-004:** CT-014 through CT-016.
 - **AC-005:** CT-017 through CT-019.
-- **AC-006:** CT-020 through CT-028.
+- **AC-006:** CT-020 through CT-027.
 
 ## 6. Execution status and exclusions
 
