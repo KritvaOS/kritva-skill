@@ -51,13 +51,13 @@ Role first, then the status the document declares. A label is a role, not an app
 | 3 | [docs/architecture/README.md](docs/architecture/README.md) | PROPOSED architecture consolidation package; repository-adopted | Architecture decisions and dependencies |
 | 4 | [contract/README.md](contract/README.md) | PROPOSED 0.1.0-draft specification package; not approved or released | Draft contract document, schemas, error codes and conformance plan |
 | 5 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (proposed registry, PD-004) | Which tasks exist and their status |
-| 5 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
-| 6 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
-| 7 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
-| 8 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
-| 9 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
-| 10 | [CONTRIBUTING.md](CONTRIBUTING.md) | AUTHORITATIVE for contribution steps | How to contribute |
-| 11 | [SECURITY.md](SECURITY.md) | AUTHORITATIVE for vulnerability reporting (route tested 18 October 2026, owner-attested) | How to report a vulnerability |
+| 6 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
+| 7 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
+| 8 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for the pull-request review list | What a reviewer checks |
+| 9 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | REFERENCE | How to branch, commit, check, merge and tag |
+| 10 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | REFERENCE | What changed |
+| 11 | [CONTRIBUTING.md](CONTRIBUTING.md) | AUTHORITATIVE for contribution steps | How to contribute |
+| 12 | [SECURITY.md](SECURITY.md) | AUTHORITATIVE for vulnerability reporting (route tested 18 October 2026, owner-attested) | How to report a vulnerability |
 
 ## 5. Repository Structure and File Responsibilities
 
