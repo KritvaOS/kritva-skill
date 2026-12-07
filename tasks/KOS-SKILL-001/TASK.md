@@ -4,7 +4,7 @@ Status: IN_PROGRESS. Milestone: V2-M1-SKILL-001. The eight architecture decision
 
 ## Start
 
-The owner (Dinesh) instructed in chat on 2026-11-03 to start the groundwork. That is the owner's chat instruction, not a separate approval record: the task criteria, the design note and any contract artifact remain proposed. This repository reports facts; the program repository decides baseline, weights, approvals and gates.
+The owner (Dinesh) instructed in chat on 2026-11-03 to start the groundwork. That start instruction was not a task-acceptance record. AC-001 through AC-006 were subsequently Owner-approved under D-209; the design note and contract package remain PROPOSED drafts. This repository reports facts; the program repository decides baseline, weights, task acceptance, approvals and gates.
 
 ## Scope
 
@@ -24,7 +24,7 @@ The joint Mind and Skill contract review is blocked until Skill has a manifest a
 ## Not done
 
 - No runtime, manifest validator or automated contract tests exist. Draft manifest and execution-report schemas and a conformance test plan now exist under `contract/`; the package remains PROPOSED and is not yet approved or released. `make test-unit`, `make test-integration` and `make test-regression` remain NOT_IMPLEMENTED.
-- No Mind, Motion or Core contract version is pinned.
+- No approved normative Mind, Motion or Core contract version is pinned. Mind and Motion have M1 preview references only; Core has no approved identity/role interface.
 - The architecture package was merged by the owner (pull request #25) under the interim reviewer roles of program decision D-047, so owner review is not independent review. Review by the upstream contract owners is outstanding.
 
 ## Programme alignment and schedule
