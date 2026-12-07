@@ -137,3 +137,14 @@ The architecture decisions previously listed as undecided are resolved in ADR-00
 6. Specify cancellation timeout/acknowledgement semantics and the Motion command correlation/idempotency encoding.
 
 These are normative contract-design blockers. They do not invalidate the architecture decisions already selected, and they do not authorize implementation against unapproved upstream drafts.
+
+
+## Upstream source re-check (2026-12-07)
+
+This dated addendum records a later source check; it does not rewrite what was or was not read on 2026-11-03.
+
+- **Mind:** re-read `contract/README.md`, `contract/SEMANTICS.md`, `contract/COMPATIBILITY.md` and `contract/mind-result.schema.json` at `KritvaOS/kritva-mind` main commit `f7160641b1096f4eb529b4f850ff2ad2bd1c132e`. The current README still labels the Mind contract 0.1.0-draft, proposed and not accepted. The result schema still carries `contract_version`, `result_id`, `request_id`, `context_ref`, `status`, `proposed_skills[]`, `provenance` and `created_at`. The semantic rules still say a proposal is not authorization, and Mind's result status/constraint grammar are draft. This is a source re-check, not a joint compatibility approval.
+- **Motion:** re-read `contract/MOTION_CONTRACT.md`, `contract/ERROR_CODES.md` and `contract/motion-command.schema.json` at `KritvaOS/kritva-motion` main commit `5fd4d15c38e2b926325b7f972415c7eb851c5001`. The contract remains DRAFT revision 6; the command schema explicitly marks `identity_assertion` as PROVISIONAL. Its command lifecycle remains separate from Skill's lifecycle. This is not Motion-owner approval or a Skill/Motion joint review.
+- **Core:** re-read `docs/security/SECURITY_ARCHITECTURE.md`, `docs/security/SECURITY_DECISIONS.md` and `docs/security/TRUST_BOUNDARIES.md` at `KritvaOS/kritva-core` main commit `42253f9d9a81dd0823d383895d3c3f34d9a236bd`. Core explicitly says it does not authenticate entities; capability and component identifiers are descriptive metadata, not credentials; authentication and authorization mechanisms are out of scope. The Core security interface remains UNDEFINED for Skill's purpose.
+
+These checks informed the PROVISIONAL labels in [SKILL_CONTRACT.md](../../contract/SKILL_CONTRACT.md). No upstream version is newly pinned as an approved Skill dependency.
