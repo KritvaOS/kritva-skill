@@ -47,15 +47,22 @@
     },
     "disposition_reason_code": {
       "enum": [
+        "SKILL_MANIFEST_INVALID",
         "SKILL_RESULT_MALFORMED",
         "SKILL_CONTRACT_INCOMPATIBLE",
         "SKILL_RESULT_STATUS",
         "SKILL_UNRESOLVED",
         "SKILL_VERSION_UNAVAILABLE",
+        "SKILL_CAPABILITY_UNAVAILABLE",
         "SKILL_PARAMETERS_INVALID",
         "SKILL_PRECONDITION_UNMET",
         "SKILL_INPUT_STALE",
-        "SKILL_NOT_AUTHORIZED"
+        "SKILL_NOT_AUTHORIZED",
+        "SKILL_OPERATION_REJECTED",
+        "SKILL_OPERATION_FAILED",
+        "SKILL_CANCELLATION_UNCONFIRMED",
+        "SKILL_RESOURCE_LIMIT_EXCEEDED",
+        "SKILL_INTERNAL_ERROR"
       ]
     },
     "resolved_release": {
@@ -285,15 +292,22 @@
         },
         "reason_code": {
           "enum": [
+            "SKILL_MANIFEST_INVALID",
             "SKILL_RESULT_MALFORMED",
             "SKILL_CONTRACT_INCOMPATIBLE",
             "SKILL_RESULT_STATUS",
             "SKILL_UNRESOLVED",
             "SKILL_VERSION_UNAVAILABLE",
+            "SKILL_CAPABILITY_UNAVAILABLE",
             "SKILL_PARAMETERS_INVALID",
             "SKILL_PRECONDITION_UNMET",
             "SKILL_INPUT_STALE",
-            "SKILL_NOT_AUTHORIZED"
+            "SKILL_NOT_AUTHORIZED",
+            "SKILL_OPERATION_REJECTED",
+            "SKILL_OPERATION_FAILED",
+            "SKILL_CANCELLATION_UNCONFIRMED",
+            "SKILL_RESOURCE_LIMIT_EXCEEDED",
+            "SKILL_INTERNAL_ERROR"
           ]
         }
       },
@@ -536,15 +550,22 @@
       "properties": {
         "code": {
           "enum": [
+            "SKILL_MANIFEST_INVALID",
             "SKILL_RESULT_MALFORMED",
             "SKILL_CONTRACT_INCOMPATIBLE",
             "SKILL_RESULT_STATUS",
             "SKILL_UNRESOLVED",
             "SKILL_VERSION_UNAVAILABLE",
+            "SKILL_CAPABILITY_UNAVAILABLE",
             "SKILL_PARAMETERS_INVALID",
             "SKILL_PRECONDITION_UNMET",
             "SKILL_INPUT_STALE",
-            "SKILL_NOT_AUTHORIZED"
+            "SKILL_NOT_AUTHORIZED",
+            "SKILL_OPERATION_REJECTED",
+            "SKILL_OPERATION_FAILED",
+            "SKILL_CANCELLATION_UNCONFIRMED",
+            "SKILL_RESOURCE_LIMIT_EXCEEDED",
+            "SKILL_INTERNAL_ERROR"
           ]
         },
         "severity": {
