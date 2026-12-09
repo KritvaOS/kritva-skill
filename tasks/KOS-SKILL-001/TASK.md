@@ -21,6 +21,8 @@ The joint Mind and Skill contract review is blocked until Skill has a manifest a
 - [Design note, proposed](../../docs/design/MIND_SKILL_INTERFACE.md): answers to Mind's seven questions; reconciled with the proposed architecture decisions agreed in discussion, but remains a draft input.
 - [Architecture consolidation package](../../docs/architecture/README.md): architecture overview, ADR-001 through ADR-008 and upstream dependency register; repository-adopted as PROPOSED (pull request #25, D-158), normative contract approval pending upstream review.
 
+- [Criteria version 2, proposed](ACCEPTANCE_CRITERIA_v2.md) (2026-12-09): the owner chose on 2026-12-08 to make this task acceptable on specification-level evidence, with executable conformance moved to KOS-SKILL-002. Version 1 (D-209) stays in force until the owner approves version 2 in kritva-program. The next step under version 2 is a 0.1.1-draft contract revision that dispositions the kritva-mind#48 and kritva-motion#76 review findings.
+
 ## Not done
 
 - No runtime, manifest validator or automated contract tests exist. Draft manifest and execution-report schemas and a conformance test plan now exist under `contract/`; the package remains PROPOSED and is not yet approved or released. `make test-unit`, `make test-integration` and `make test-regression` remain NOT_IMPLEMENTED.
