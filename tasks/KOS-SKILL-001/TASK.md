@@ -1,6 +1,6 @@
 # KOS-SKILL-001: Skill manifest and execution contract
 
-Status: IN_PROGRESS. Milestone: V2-M1-SKILL-001. The eight architecture decisions (ADR-001 to ADR-008) remain a PROPOSED architecture baseline adopted by pull request #25 and recorded in kritva-program as D-158; normative contract work remains subject to upstream contract review. Functional criteria AC-001 through AC-006 are Owner-approved under kritva-program D-209 (2026-12-07). Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B separately governs the M1 preview package and tag conditions.
+Status: IN_REVIEW (evidence in [EVIDENCE.md](EVIDENCE.md); owner acceptance pending). Milestone: V2-M1-SKILL-001. The eight architecture decisions (ADR-001 to ADR-008) remain a PROPOSED architecture baseline adopted by pull request #25 and recorded in kritva-program as D-158; normative contract work remains subject to upstream contract review. Functional criteria AC-001 through AC-006 are Owner-approved under kritva-program D-209 (2026-12-07). Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B separately governs the M1 preview package and tag conditions.
 
 ## Start
 
@@ -24,6 +24,8 @@ The joint Mind and Skill contract review is blocked until Skill has a manifest a
 - [Criteria version 2, proposed](ACCEPTANCE_CRITERIA_v2.md) (2026-12-09): the owner chose on 2026-12-08 to make this task acceptable on specification-level evidence, with executable conformance moved to KOS-SKILL-002. Version 1 (D-209) stays in force until the owner approves version 2 in kritva-program. The next step under version 2 is a 0.1.1-draft contract revision that dispositions the kritva-mind#48 and kritva-motion#76 review findings.
 
 - Contract 0.1.1-draft (2026-12-09): every finding of the joint reviews kritva-mind#48 and kritva-motion#76 is dispositioned in [contract section 11](../../contract/SKILL_CONTRACT.md) (applied, no change, deferred or upstream), as criteria version 2 requires for AC-006; criteria version 2 approved by kritva-program D-225.
+
+- Evidence against criteria version 2 (2026-12-09): [EVIDENCE.md](EVIDENCE.md), all nine conditions assessed MET on `ef4924a`; acceptance is decided in kritva-program.
 
 ## Not done
 
