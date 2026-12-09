@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:kritva:skill:contract:execution-report:0.1.0-draft",
-  "title": "Kritva Skill execution report 0.1.0-draft",
+  "$id": "urn:kritva:skill:contract:execution-report:0.1.1-draft",
+  "title": "Kritva Skill execution report 0.1.1-draft",
   "description": "PROPOSED KOS-SKILL-001 report shape. It records one considered Mind proposal, including DECLINED proposals. Provisional sections are annotated in the contract and this schema; the schema is not an approved upstream interface.",
   "type": "object",
   "required": [
@@ -192,6 +192,7 @@
         "result_id",
         "request_id",
         "context_ref",
+        "mind_result_status",
         "proposal_id",
         "mind_result_digest"
       ],
@@ -212,8 +213,35 @@
         },
         "context_ref": {
           "type": "object",
-          "additionalProperties": true,
-          "description": "PROVISIONAL opaque Mind context reference; exact structure follows the jointly reviewed Mind contract."
+          "required": [
+            "context_id",
+            "revision"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "context_id": {
+              "$ref": "#/$defs/identifier"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "Mind ContextRef, exactly as in the Mind common schema (joint review kritva-mind#48)."
+        },
+        "mind_result_status": {
+          "enum": [
+            "COMPLETED",
+            "PARTIAL",
+            "FAILED",
+            "CANCELLED"
+          ],
+          "description": "The enclosing Mind result's status; a non-COMPLETED status explains SKILL_RESULT_STATUS."
+        },
+        "mind_created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The Mind result's created_at, when present."
         },
         "proposal_id": {
           "$ref": "#/$defs/identifier"
@@ -223,9 +251,7 @@
         }
       },
       "x-kritva-provisional": [
-        "Mind result field mapping",
-        "Mind contract version compatibility",
-        "context_ref representation"
+        "Mind contract version compatibility"
       ]
     },
     "releaseIdentity": {
@@ -382,7 +408,7 @@
       "required": [
         "step_id",
         "operation_ref",
-        "outcome"
+        "admission_result"
       ],
       "additionalProperties": false,
       "properties": {
@@ -403,17 +429,44 @@
           "minLength": 1,
           "maxLength": 512
         },
-        "outcome": {
+        "client_request_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "<execution_id>:<step_seq>; reused on every retry of the step (contract 7.2.1 rule 1)."
+        },
+        "command_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Motion command_id from the admission reply."
+        },
+        "config_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "config_digest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Motion config digest exactly as Motion returns it."
+        },
+        "idempotent_replay": {
+          "type": "boolean"
+        },
+        "admission_result": {
           "enum": [
             "NOT_DISPATCHED",
             "ACCEPTED",
-            "REJECTED",
+            "REJECTED"
+          ]
+        },
+        "motion_lifecycle_state": {
+          "enum": [
+            "ACCEPTED",
             "RUNNING",
             "COMPLETED",
             "CANCELLED",
-            "FAILED",
-            "UNRESOLVED"
-          ]
+            "FAILED"
+          ],
+          "description": "Motion's own lifecycle state; absent when not dispatched or rejected."
         },
         "reason_code": {
           "type": "string",

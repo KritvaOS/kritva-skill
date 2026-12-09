@@ -13,7 +13,7 @@
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
 | Architecture | proposed architecture decisions; repository-adopted as PROPOSED ([docs/architecture/](docs/architecture/)) |
-| Contract Specification | PROPOSED 0.1.0-draft; not approved or released ([contract/](contract/)) |
+| Contract Specification | PROPOSED 0.1.1-draft; not approved or released ([contract/](contract/)); `v0.1.0` preview tag identifies 0.1.0-draft |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) and [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) |
 | Acceptance Criteria | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) |
@@ -49,7 +49,7 @@ Role first, then the status the document declares. A label is a role, not an app
 | 1 | [AGENTS.md](AGENTS.md) | AUTHORITATIVE for the rules for agents and contributors in this repository; in force | Scope, boundaries, commits, tests, tags |
 | 2 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE; AC-001..AC-006 Owner-approved under D-209; task acceptance/weight/credit remain separate | What the first task must satisfy |
 | 3 | [docs/architecture/README.md](docs/architecture/README.md) | PROPOSED architecture consolidation package; repository-adopted | Architecture decisions and dependencies |
-| 4 | [contract/README.md](contract/README.md) | PROPOSED 0.1.0-draft specification package; not approved or released | Draft contract document, schemas, error codes and conformance plan |
+| 4 | [contract/README.md](contract/README.md) | PROPOSED 0.1.1-draft specification package; not approved or released | Draft contract document, schemas, error codes and conformance plan |
 | 5 | [planning/TASKS.md](planning/TASKS.md) | AUTHORITATIVE for this repository's task inventory (proposed registry, PD-004) | Which tasks exist and their status |
 | 6 | [planning/MILESTONE.md](planning/MILESTONE.md) | POINTER: milestone dates live only in kritva-program `v2/planning/milestones.json` | Where the schedule is |
 | 7 | [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) | REFERENCE: historical snapshot of the repository's own record, as of the governance baseline commit; not a schedule | Milestone status and evidence |
@@ -72,7 +72,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | [.github/](.github/) | CODEOWNERS, pull request template, `kritva-gate.json` and four workflows | AUTHORITATIVE | `kritva-gate.json` configures the PR gate |
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [docs/architecture/](docs/architecture/) | Architecture overview, eight ADRs and upstream dependency register | PROPOSED; repository-adopted | Architecture baseline candidate |
-| [contract/](contract/) | Draft contract, manifest/report schemas, error-code candidates and conformance test plan | PROPOSED 0.1.0-draft; not approved or released | Specification artifacts only; no runtime or test implementation |
+| [contract/](contract/) | Draft contract, manifest/report schemas, error-code candidates and conformance test plan | PROPOSED 0.1.1-draft; not approved or released | Specification artifacts only; no runtime or test implementation |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Rules, contribution steps, security policy, licence | AUTHORITATIVE | |
 | `src/`, `include/`, `status/`, `examples/` | Source, interfaces, status report, examples | NOT YET IMPLEMENTED (absent) | Added only when a real task needs them |
 
@@ -175,7 +175,7 @@ No implementation and no safety case exist at this planning stage: the repositor
 
 ## 14. Release and Versioning
 
-No release exists. The contract document and schemas are drafts at `0.1.0-draft`; no Skill artifact release version or release tag is established. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
+No release exists. The contract document and schemas are drafts at `0.1.1-draft` (the `v0.1.0` preview tag marks 0.1.0-draft); no Skill artifact release version or release tag is established. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
 
 ## 15. Ownership and Escalation
 

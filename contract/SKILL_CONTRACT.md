@@ -1,8 +1,8 @@
-# Kritva Skill Contract 0.1.0-draft
+# Kritva Skill Contract 0.1.1-draft
 
 **Task:** KOS-SKILL-001 — Skill manifest and execution contract  
 **Status:** PROPOSED specification; not approved or released  
-**Contract version:** 0.1.0-draft  
+**Contract version:** 0.1.1-draft (revision history in section 12)  
 **Schema dialect:** JSON Schema Draft 2020-12  
 **Owner decision basis:** functional criteria AC-001..AC-006 approved under kritva-program D-209 (2026-12-07); M1 preview interpretation remains governed separately by D-195.
 
@@ -76,7 +76,14 @@ The current Mind draft defines the following closed selector grammar, which Skil
 - caret: `^1.2.0` (same MAJOR for non-zero MAJOR; same MINOR for 0.x);
 - range: `>=1.2.0 <2.0.0`.
 
-Wildcards, mutable tags such as `latest`, and pre-release versions are excluded from this selector grammar. A selector only filters releases already held by the consumer; it is neither a pin nor an approval. The grammar and semantics are PROVISIONAL pending joint review with the Mind contract owner.
+Wildcards, mutable tags such as `latest`, and pre-release versions are excluded from this selector grammar. A selector only filters releases already held by the consumer; it is neither a pin nor an approval.
+
+Edge cases (joint review kritva-mind#48, item 4; conformance cases CT-028 and CT-029):
+- for MAJOR 0, a caret holds MAJOR and MINOR only: `^0.0.3` matches `0.0.4` and `0.0.99` but not `0.1.0` (this differs from npm, which would hold PATCH as well);
+- a range whose lower bound is not strictly below its upper bound (for example `>=2.0.0 <2.0.0`) is invalid; the proposal violates a required semantic rule and is DECLINED with `SKILL_RESULT_MALFORMED`;
+- a pre-release release identity is never selected by any selector, so a pre-release Skill release cannot be reached through a Mind proposal.
+
+The grammar text matches the current Mind draft; it stays PROVISIONAL only in the sense that the Mind contract itself is not approved.
 
 ## 3. Skill manifest (AC-001)
 
@@ -121,15 +128,17 @@ The initial Skill eligibility policy follows ADR-005:
 
 Mind's `priority`, `rationale`, `uncertainty`, precondition text and any Mind-side parameter validation are advisory and MUST NOT grant execution authority. Mind's `precondition.expression` is descriptive and is not evaluated by Skill; an optional `precondition_id` may identify a Skill-manifest precondition after the vocabulary is approved.
 
-The initial selector grammar and the Mind result fields are still draft. A joint Mind/Skill contract review is required before the mapping is normative. Proposal identifiers MUST be unique within a result under the current Mind draft's semantic rule.
+The Mind result fields are mapped as reviewed in kritva-mind#48 (section 11). Skill records the Mind result `status` in every report (`mind_result_status`), so a proposal declined with `SKILL_RESULT_STATUS` can be traced from the report alone, and optionally the result's `created_at`. `context_ref` has exactly the Mind shape `{context_id, revision}` (identifier, and integer of at least 1) with no other members. Proposal identifiers MUST be unique within a result under the current Mind draft's semantic rule. The mapping is normative for this draft; compatibility with a future approved Mind contract is still to be confirmed against that contract.
 
 ### 4.1 Multiple CLEARED proposals
 
-Disposition is per proposal. It does not establish ordering, scheduling, serialization across runs or concurrency when one Mind result contains multiple `CLEARED` proposals. The lower-priority-number convention in the Mind draft is not adopted here as an execution scheduling rule. This remains OPEN for later program work; no cross-proposal order or concurrent dispatch is implied.
+Disposition is per proposal. It does not establish ordering, scheduling, serialization across runs or concurrency when one Mind result contains multiple `CLEARED` proposals. For determinism, Skill evaluates proposals and emits their reports in the Mind order (`priority` ascending, then `proposal_id`); that order is an evaluation and reporting order only, never an execution order. The Mind convention is not adopted as an execution scheduling rule. Cross-proposal scheduling remains OPEN for later program work (V2-M5); no cross-proposal order or concurrent dispatch is implied. The matching Mind wording change (Mind `SEMANTICS.md` section 4: a consumer that ranks proposals must use this order, and Mind requires no consumer to rank or schedule) is an upstream item of kritva-mind#48.
 
 ## 5. Release resolution and authorization
 
 A proposal's version selector is resolved only against immutable release identities that the trusted approval authority reports as `APPROVED`. No implicit fallback to an unapproved, prerelease, mutable or merely locally installed artifact is allowed. Skill records the exact selected release identity and approval evidence reference.
+
+Selection rule: among the held, `APPROVED`, non-pre-release releases that the selector matches, Skill selects the highest version by SemVer precedence. When the proposal has no `version_constraint`, every held, `APPROVED`, non-pre-release release of the `skill_id` matches, and the same highest-version rule applies. When nothing matches, the proposal is DECLINED with `SKILL_VERSION_UNAVAILABLE` (CT-023, CT-030).
 
 Authorization is separate from release approval:
 - release approval answers whether an exact Skill artifact is eligible for execution;
@@ -206,6 +215,18 @@ The mapping from Skill operations to Motion command submission, command query, c
 
 Skill and Motion lifecycles MUST remain distinct. Skill MUST NOT equate a Skill `RUNNING` state with Motion admission or Motion execution confirmation. Skill MUST NOT infer that a cancellation request means a command stopped. An active Motion command is handled only as the approved Motion/platform safety contract requires; abrupt termination is not assumed safe.
 
+#### 7.2.1 Draft mapping rules from the joint review (kritva-motion#76)
+
+These rules are part of the PROVISIONAL mapping. They are written against Motion contract revision 6 (v0.1.0-draft) and are re-checked when Motion's contract is approved.
+
+1. **Request identity and idempotency.** For each dispatched step Skill derives `client_request_id` deterministically as `<execution_id>:<step_seq>` within the shared identifier character set, and reuses it on every retry of that step, so a retry after a lost admission reply is answered from Motion's idempotency record and never creates a second command. Reliance on Motion idempotency stays PROVISIONAL until the client identity it is scoped to (the Core security interface) exists.
+2. **What is recorded.** Each operation outcome records `client_request_id`, Motion's `command_id`, `config_version`, `config_digest` and `idempotent_replay` when Motion returns them (section 8; report schema `operationOutcome`).
+3. **Admission and lifecycle are separate fields.** `admission_result` is `NOT_DISPATCHED`, `ACCEPTED` or `REJECTED`; `motion_lifecycle_state` is Motion's own state (`ACCEPTED`, `RUNNING`, `COMPLETED`, `CANCELLED`, `FAILED`). A Motion `FAILED` with reason `TERMINATION_UNCONFIRMED` is recorded with that reason code, and the run's `termination_status` is `UNRESOLVED`.
+4. **Cancellation.** A Skill cancellation issues Motion `CANCEL` for Skill's own active `command_id`. It is `CANCELLED` only when Motion confirms the target `CANCELLED`; if Motion ends the target `FAILED` (for example a fault during termination), the Skill run is `FAILED`, even though Skill asked to cancel.
+5. **STOP.** Skill uses Motion's target-level `STOP` only when the manifest declares it and authorization permits it. Emergency stop stays outside Skill (section 7.4).
+6. **Priority.** Skill never forwards a Mind `priority` into a Motion command; it omits Motion's `priority` field, because Motion v0.1.0 admits only its configured default.
+7. **Timing.** The 0.1.x manifest has no step model, so Skill sets neither `deadline_ms` nor `execution_timeout_ms` and Motion applies its configured defaults. Per-step timing is deferred to the contract revision that introduces steps.
+
 ### 7.3 Initial orchestration model
 
 The initial architectural model is sequential within one Skill run:
@@ -253,6 +274,10 @@ Every resource value carries an explicit unit. Missing measurement is not zero. 
 
 Errors use the Skill error-code namespace in [ERROR_CODES.md](ERROR_CODES.md). An error record carries a code, severity, non-normative human message and optional structured detail. Consumers branch on the code, never message text.
 
+### 8.2 Mind result digest (joint review kritva-mind#48, item 7)
+
+`mind_result_digest` is SHA-256 over the RFC 8785 (JSON Canonicalization Scheme) serialization of the complete Mind result object as received, with `scope` `mind-result`. Two parties holding the same result therefore compute the same digest. Mind's own per-reference digests are strings of the form `sha256:<hex>`; a Skill digest object `{algorithm: "sha-256", value: <hex>, scope}` and a Mind string `sha256:<hex>` denote the same hash when the hex values are equal. Skill copies Mind's per-reference digests unchanged when it cites them and never recomputes them.
+
 ## 9. Compatibility and dependency rules
 
 - Skill consumes only declared, versioned public interfaces; it MUST NOT consume upstream repository internals.
@@ -290,6 +315,43 @@ Explicit exclusions:
 - no automatic rollback or assertion of reversibility;
 - no physical or hardware safety validation;
 - no task acceptance, milestone closure, baseline change, weight or credit.
+
+## 11. Joint review dispositions (0.1.1-draft)
+
+Each finding of the owner-side joint reviews (interim D-047, not independent) is dispositioned here, as KOS-SKILL-001 criteria version 2 (kritva-program D-225) requires for AC-006.
+
+**kritva-mind#48 (Mind result to Skill proposal):**
+
+| # | Finding | Disposition |
+|---|---|---|
+| 1 | Report does not keep the Mind result `status` or `created_at` | APPLIED: `mind_result_status` (required), `mind_created_at` (optional); section 4; report schema |
+| 2 | `context_ref` accepted any object | APPLIED: exact `{context_id, revision}` shape; section 4; report schema |
+| 3 | Absent selector and highest-match rule only in the design note | APPLIED: section 5 selection rule |
+| 4 | Caret on 0.0.x and invalid ranges need fixtures | APPLIED in Skill: section 2.3 and CT-028, CT-029. The matching Mind fixtures are an upstream item |
+| 5 | COMPLETED-only eligibility | NO CHANGE: compatible (stricter consumer policy, permitted by Mind) |
+| 6 | Mind ordering reads as an obligation; Skill design note contradicted section 4.1 | APPLIED in Skill: section 4.1 (evaluation and reporting order only) and the design note. UPSTREAM: Mind `SEMANTICS.md` section 4 wording |
+| 7 | Whole-result digest not reproducible | APPLIED: section 8.2 (RFC 8785, scope `mind-result`, encoding equivalence) |
+
+**kritva-motion#76 (Skill to Motion commands):**
+
+| # | Finding | Disposition |
+|---|---|---|
+| 1 | Identity assertion opaque until Core | NO CHANGE: stays PROVISIONAL (section 5.1); blocked on the Core security interface |
+| 2 | Report lacks Motion correlation fields | APPLIED: section 7.2.1 rule 2; report schema `operationOutcome` |
+| 3 | `client_request_id` derivation undefined | APPLIED: section 7.2.1 rule 1; reliance stays PROVISIONAL |
+| 4 | `outcome` mixed admission and lifecycle; `UNRESOLVED` is not a Motion state | APPLIED: section 7.2.1 rule 3; `admission_result` and `motion_lifecycle_state` replace `outcome` |
+| 5 | Cancellation ending in Motion FAILED | APPLIED: section 7.2.1 rule 4 |
+| 6 | STOP versus CANCEL | APPLIED: section 7.2.1 rules 4 and 5 |
+| 7 | Unconfirmed termination | NO CHANGE: compatible (section 7.1, `UNRESOLVED`) |
+| 8 | Mind priority must not reach Motion | APPLIED: section 7.2.1 rule 6 |
+| 9 | No per-step `deadline_ms` / `execution_timeout_ms` | DEFERRED: the 0.1.x manifest has no step model; section 7.2.1 rule 7 states the interim behaviour |
+
+## 12. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0-draft | 2026-12-07 | Package reviewed (REV-008) and preview-tagged `v0.1.0` (D-195, D-211) |
+| 0.1.1-draft | 2026-12-09 | Joint review dispositions (section 11): Mind provenance fields and exact `context_ref`; selector edge cases and selection rule; evaluation order; Mind result digest canonicalization; draft Motion mapping rules; `operationOutcome` split into admission and lifecycle with Motion correlation fields. Every schema change is inside a part this contract marks PROVISIONAL (Mind field mapping, Motion mapping), which section 10 allows to change without a stable-release step. The `v0.1.0` preview tag is unchanged and still identifies 0.1.0-draft. |
 
 ## Upstream source evidence re-checked on 2026-12-07
 

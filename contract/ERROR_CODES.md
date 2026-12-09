@@ -1,4 +1,4 @@
-# Skill Error and Reason Codes 0.1.0-draft
+# Skill Error and Reason Codes 0.1.1-draft
 
 **Task:** KOS-SKILL-001  
 **Status:** PROPOSED candidate registry; not approved or released  
