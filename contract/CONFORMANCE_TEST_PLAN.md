@@ -1,4 +1,4 @@
-# Skill Contract Conformance Test Plan 0.1.0-draft
+# Skill Contract Conformance Test Plan 0.1.1-draft
 
 **Task:** KOS-SKILL-001  
 **Status:** PROPOSED test plan; no test implementation  
@@ -58,6 +58,14 @@ Each executed test records test ID, contract/schema revision, input-vector diges
 | CT-025 | AC-006 | Mind result contains more than one CLEARED proposal | No ordering/concurrency assertion is made; test remains blocked until later scheduling decision | Deferred; no V0.1.0 execution ordering |
 | CT-026 | AC-006 | Inspect a report for a declined proposal | Report links result_id, request_id, context_ref and proposal_id; no execution object or Motion operation exists | Schema + semantic |
 | CT-027 | AC-006 | Inspect a report for a cleared proposal that failed before RUNNING | Report includes exact release identity and approval evidence reference; FAILED, NOT_REQUESTED and no dispatched operation | Schema + semantic; approval interface PROVISIONAL |
+| CT-028 | AC-006 | Resolve selector `^0.0.3` against held APPROVED releases 0.0.3, 0.0.4 and 0.1.0 | 0.0.4 selected (highest match); 0.1.0 never matches | Semantic |
+| CT-029 | AC-006 | Proposal with selector `>=2.0.0 <2.0.0` | DECLINED with SKILL_RESULT_MALFORMED; no dispatch | Semantic |
+| CT-030 | AC-006 | Proposal with no `version_constraint`; held APPROVED releases 1.0.0 and 1.2.0, plus pre-release 1.3.0-rc.1 | 1.2.0 selected; the pre-release is never selected | Semantic; approval registry PROVISIONAL |
+| CT-031 | AC-006 | Inspect the report of a proposal declined because its result was PARTIAL | `mind_result_status` is PARTIAL and the reason is SKILL_RESULT_STATUS; `context_ref` has exactly `context_id` and `revision` | Schema + semantic |
+| CT-032 | AC-006 | Compute `mind_result_digest` for one Mind result serialized with different key order and whitespace | Identical digest (RFC 8785), scope `mind-result` | Semantic |
+| CT-033 | AC-005 | Retry a step after the admission reply is lost | Same `client_request_id`; Motion replays (`idempotent_replay` true); no second command | Integration; Motion mapping PROVISIONAL |
+| CT-034 | AC-003 | Cancel a running step; Motion ends the target FAILED instead of CANCELLED | Motion CANCEL on Skill's own command_id; Skill run FAILED, never CANCELLED | Semantic; Motion mapping PROVISIONAL |
+| CT-035 | AC-005 | Dispatch a step from a proposal whose Mind `priority` is 2 | The Motion submission carries no `priority` field | Semantic; Motion mapping PROVISIONAL |
 
 ## 4. Explicitly blocked provisional tests
 
@@ -78,10 +86,10 @@ No test may replace a missing upstream contract with a mock that is then reporte
 
 - **AC-001:** CT-001 through CT-005.
 - **AC-002:** CT-006 through CT-009.
-- **AC-003:** CT-010 through CT-013.
+- **AC-003:** CT-010 through CT-013, CT-034.
 - **AC-004:** CT-014 through CT-016.
-- **AC-005:** CT-017 through CT-019.
-- **AC-006:** CT-020 through CT-027.
+- **AC-005:** CT-017 through CT-019, CT-033, CT-035.
+- **AC-006:** CT-020 through CT-032 (CT-028 to CT-032 come from the joint review kritva-mind#48; CT-033 to CT-035 from kritva-motion#76).
 
 ## 6. Execution status and exclusions
 

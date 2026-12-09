@@ -23,6 +23,8 @@ The joint Mind and Skill contract review is blocked until Skill has a manifest a
 
 - [Criteria version 2, proposed](ACCEPTANCE_CRITERIA_v2.md) (2026-12-09): the owner chose on 2026-12-08 to make this task acceptable on specification-level evidence, with executable conformance moved to KOS-SKILL-002. Version 1 (D-209) stays in force until the owner approves version 2 in kritva-program. The next step under version 2 is a 0.1.1-draft contract revision that dispositions the kritva-mind#48 and kritva-motion#76 review findings.
 
+- Contract 0.1.1-draft (2026-12-09): every finding of the joint reviews kritva-mind#48 and kritva-motion#76 is dispositioned in [contract section 11](../../contract/SKILL_CONTRACT.md) (applied, no change, deferred or upstream), as criteria version 2 requires for AC-006; criteria version 2 approved by kritva-program D-225.
+
 ## Not done
 
 - No runtime, manifest validator or automated contract tests exist. Draft manifest and execution-report schemas and a conformance test plan now exist under `contract/`; the package remains PROPOSED and is not yet approved or released. `make test-unit`, `make test-integration` and `make test-regression` remain NOT_IMPLEMENTED.

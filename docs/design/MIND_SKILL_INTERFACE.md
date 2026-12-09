@@ -41,7 +41,7 @@ From its own manifest registry, per candidate version: identity and version, app
 | Errors | closed `MIND_*` error codes |
 | Replay evidence | digests on input, output and context snapshot; a context snapshot is required for COMPLETED and PARTIAL |
 
-Skill must still adopt these on its side (unverified: no Skill schema exists to check them against).
+Skill must still adopt these on its side (unverified: no Skill schema exists to check them against). Contract 0.1.1-draft adopts them, with one limit on ordering: Skill uses the Mind order only to evaluate and report proposals deterministically; it is not an execution scheduling rule (contract section 4.1).
 
 ## (c) Parameter schema and precondition format
 
@@ -61,7 +61,7 @@ Skill must still adopt these on its side (unverified: no Skill schema exists to 
 | Context and observations still fresh at execution time | evaluated at inference time | re-evaluated at execution time |
 | Result status allows use | sets it | policy below |
 | Authorization to execute | never | Skill only, using RBAC per ADR-001 and trusted platform identity |
-| Uncertainty, `rationale`, `priority` | produces them | advisory only; never grant authority; `priority` orders candidates and nothing more |
+| Uncertainty, `rationale`, `priority` | produces them | advisory only; never grant authority; `priority` orders evaluation and reporting only, never execution (contract section 4.1) |
 
 **Parameter validation by Mind.** This repository's [AGENTS.md](../../AGENTS.md) says capability repositories must not depend on Skill, and Mind is one. Mind's current draft is consistent with that: Mind may validate parameters only against a schema handed to it as runtime data, within its limited validator subset, and otherwise validates nothing against Skill. Skill's input schema must therefore stay within that subset if Mind is to use it (open: nobody has checked this). Either way Skill repeats the check against its own manifest. Mind's draft defines proposal-ordering metadata (`priority` ascending, then `proposal_id`), but that metadata does not define Skill's execution scheduling across multiple CLEARED proposals. ADR-005/007 leave this explicitly OPEN: when one result contains several CLEARED proposals, the Skill runtime selection/serialization policy must be decided under proposed V2-M5 work item `PROPOSED-NEW-SKILL-004`. Until then, no cross-proposal dispatch order or concurrency is implied. Mind's draft is not yet jointly reviewed for alignment with ADR-005.
 
