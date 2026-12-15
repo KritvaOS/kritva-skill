@@ -41,7 +41,7 @@ The following identifiers are distinct and MUST NOT be conflated:
 | `skill_id` | Stable logical identity of one Skill, unchanged across its releases | Lowercase dotted identifier; proposed grammar is in section 3 |
 | `skill_version` | Version of one immutable Skill release | SemVer `MAJOR.MINOR.PATCH`; no pre-release selector in the initial Mind proposal |
 | Release identity | Immutable identity of one published artifact | Six fields in section 2.1 |
-| `contract_version` | Version of this Skill contract understood by a producer/consumer | SemVer; this draft is `0.1.0-draft` |
+| `contract_version` | Version of this Skill contract understood by a producer/consumer | SemVer; this draft is `0.1.1-draft` |
 | Schema `$id` | Identifier of an individual JSON Schema artifact | URN ending in the schema's contract draft version |
 
 A Skill version does not version this contract. A JSON Schema URN identifies a schema artifact; it is not a network endpoint.
@@ -129,6 +129,8 @@ The initial Skill eligibility policy follows ADR-005:
 Mind's `priority`, `rationale`, `uncertainty`, precondition text and any Mind-side parameter validation are advisory and MUST NOT grant execution authority. Mind's `precondition.expression` is descriptive and is not evaluated by Skill; an optional `precondition_id` may identify a Skill-manifest precondition after the vocabulary is approved.
 
 The Mind result fields are mapped as reviewed in kritva-mind#48 (section 11). Skill records the Mind result `status` in every report (`mind_result_status`), so a proposal declined with `SKILL_RESULT_STATUS` can be traced from the report alone, and optionally the result's `created_at`. `context_ref` has exactly the Mind shape `{context_id, revision}` (identifier, and integer of at least 1) with no other members. Proposal identifiers MUST be unique within a result under the current Mind draft's semantic rule. The mapping is normative for this draft; compatibility with a future approved Mind contract is still to be confirmed against that contract.
+
+**Proposal source.** In this draft the only proposal source is a Mind result. In the execution-report schema, `source` is `$defs.mindProposalSource`: its `kind` is the constant `MIND` and the Mind result fields above are required. A Skill run that does not start from a Mind proposal (for example a request from an operator or from another capability) therefore cannot be reported under this draft. AC-006 names a Mind result as its example; any other source needs its own `source` variant with its own required fields, added by a later contract revision.
 
 ### 4.1 Multiple CLEARED proposals
 
@@ -311,6 +313,7 @@ Explicit exclusions:
 - no runtime, SDK, registry service, identity provider, permission engine or event store;
 - no manifest validator implementation or automated conformance test code;
 - no Mind, Motion or Core integration claim;
+- no proposal source other than a Mind result (`source.kind` is the constant `MIND`; section 4);
 - no concurrent motion coordination or multi-proposal scheduler;
 - no automatic rollback or assertion of reversibility;
 - no physical or hardware safety validation;
