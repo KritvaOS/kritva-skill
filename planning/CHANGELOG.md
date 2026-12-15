@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Proposed task KOS-SKILL-003 (maintenance fixes: bug, test and CI corrections after acceptance, one pull request each) in `planning/TASKS.md`, status NOT_STARTED until the owner registers and starts it (Tasks: None; task record proposal, no code). Fix pull requests that belong to no other open task cite it in their `Task:` footer, since every commit other than docs or chore needs a task.
+
 - Added the proposed KOS-SKILL-001 contract package under `contract/`: contract document, manifest schema, execution-report schema, candidate Skill error-code registry and conformance test plan. The package explicitly marks all AC-001..AC-006 section 3A dependencies PROVISIONAL and states that a preview tag does not freeze them. No runtime, validator, test implementation, approval, tag, release, task completion or credit is added (Task: KOS-SKILL-001).
 
 - Recorded Owner approval of functional acceptance criteria AC-001 through AC-006 under kritva-program decision D-209 (2026-12-07), through pull request #34, merged at `9640ca10eb1f7871bbb820492793404c32a0e956`. Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B remains separately applicable; no runtime implementation or preview tag is authorized (Tasks: None — governance record only).
