@@ -67,8 +67,8 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 |---|---|---|---|
 | [planning/](planning/) | Tasks, milestones, milestone status, review checklist, commit step, changelog | MIXED: planning records | Governs execution and acceptance |
 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | Criteria and test gates for KOS-SKILL-001 | AUTHORITATIVE; AC-001..AC-006 approved under D-209 | Accepted criteria are never edited; a change is a new version |
-| [scripts/](scripts/) | `docs_check.py` (link check), `pipeline/pr_gate.py` (PR gate), `security/` (commit checkers), `check_readme.py` (README check) | INPUT; IMPLEMENTED | `pipeline/` and `security/` are protected paths of the gate |
-| [tests/](tests/) | `commit_message_check/` (commit checker tests) and `readme_check/` (README checker tests) | EVIDENCE; IMPLEMENTED | Tests of the checkers only; no contract conformance tests are implemented |
+| [scripts/](scripts/) | `docs_check.py` (link check), `pipeline/pr_gate.py` (PR gate), `security/` (commit checkers), `check_readme.py` (README check), `check_conflict_markers.py` (merge-conflict markers) | INPUT; IMPLEMENTED | `pipeline/` and `security/` are protected paths of the gate |
+| [tests/](tests/) | `commit_message_check/` (commit checker tests), `readme_check/` (README checker tests) and `conflict_marker_check/` (conflict-marker checker tests) | EVIDENCE; IMPLEMENTED | Tests of the checkers only; no contract conformance tests are implemented |
 | [.github/](.github/) | CODEOWNERS, pull request template, `kritva-gate.json` and four workflows | AUTHORITATIVE | `kritva-gate.json` configures the PR gate |
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [docs/architecture/](docs/architecture/) | Architecture overview, eight ADRs and upstream dependency register | PROPOSED; repository-adopted | Architecture baseline candidate |
@@ -143,7 +143,7 @@ CI runs four workflows. `make check` is a local command and is not the same as C
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
-| `commit-message-check` | pull requests | the commit checker's unit tests, and the checker on the pull request's commits (rejects AI-session trailers and links only) |
+| `commit-message-check` | pull requests | the commit checker's unit tests, and the checker on the pull request's commits (rejects AI-session trailers and links only); then the conflict-marker checker's tests, and `scripts/check_conflict_markers.py` on the files the pull request adds, modifies or renames (fails on `<<<<<<< `, `>>>>>>> ` and a `=======` between them) |
 | `pr-acceptance-gate` | pull requests | `scripts/pipeline/pr_gate.py static` against `.github/kritva-gate.json`: report-only rules R01 commit format, R02 task exists and is open, R03 acceptance criteria changed, R04 protected paths, R05 completion record, R06 required workflows, R07 required approvals, R08 dependencies. REJECT fails the check; NEEDS_HUMAN and APPROVE pass it; it posts or updates a report comment and approves and merges nothing |
 | `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
