@@ -1,0 +1,24 @@
+{
+  "description": "Contract fixtures. Every JSON file under fixtures/ is listed here exactly once. expect 'valid' means the fixture must pass; 'invalid' means it must be rejected, and the rejection must mention 'match'. 'refs' names the contract clause or conformance case the fixture exercises.",
+  "cases": [
+    {
+      "file": "report/valid/cleared-completed.json",
+      "schema": "report",
+      "expect": "valid",
+      "refs": ["SKILL_CONTRACT 7.2.1 rule 1", "SKILL_CONTRACT 8.1"]
+    },
+    {
+      "file": "report/valid/declined.json",
+      "schema": "report",
+      "expect": "valid",
+      "refs": ["CT-026", "CT-031"]
+    },
+    {
+      "file": "report/invalid/execution-missing-execution-id.json",
+      "schema": "report",
+      "expect": "invalid",
+      "match": "execution_id",
+      "refs": ["SKILL_CONTRACT 7.2.1 rule 1", "SKILL_CONTRACT 8"]
+    }
+  ]
+}
