@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- PR gate `scripts/pipeline/pr_gate.py` updated to a byte-identical copy of the kritva-program template (Tasks: None; tool copy, no task change): static mode reports R06 required workflows and R07 required approvals as NOT_EVALUATED, so its verdict is at most NEEDS_HUMAN and never APPROVE (exit code unchanged: 1 only on REJECT); R03 also covers `ACCEPTANCE_CRITERIA*.md` under any `tasks/` directory and R05 every `COMPLETION_RECORD.md`, each reported by path.
+
 - Added the proposed KOS-SKILL-001 contract package under `contract/`: contract document, manifest schema, execution-report schema, candidate Skill error-code registry and conformance test plan. The package explicitly marks all AC-001..AC-006 section 3A dependencies PROVISIONAL and states that a preview tag does not freeze them. No runtime, validator, test implementation, approval, tag, release, task completion or credit is added (Task: KOS-SKILL-001).
 
 - Recorded Owner approval of functional acceptance criteria AC-001 through AC-006 under kritva-program decision D-209 (2026-12-07), through pull request #34, merged at `9640ca10eb1f7871bbb820492793404c32a0e956`. Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B remains separately applicable; no runtime implementation or preview tag is authorized (Tasks: None — governance record only).
