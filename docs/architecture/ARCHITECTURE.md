@@ -2,7 +2,7 @@
 
 **Task:** KOS-SKILL-001  
 **Status:** PROPOSED — REPOSITORY-ADOPTED; NORMATIVE CONTRACT APPROVAL PENDING UPSTREAM REVIEW
-**Version:** 0.1.0-draft  
+**Version:** 0.1.0-draft (version of this architecture document, unchanged since 2026-11-27; it is not the contract version. The current contract package is 0.1.1-draft: see [contract/](../../contract/README.md))  
 **Prepared:** 2026-11-27
 
 ## 1. Purpose
