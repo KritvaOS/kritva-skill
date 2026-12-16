@@ -67,9 +67,9 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 |---|---|---|---|
 | [planning/](planning/) | Tasks, milestones, milestone status, review checklist, commit step, changelog | MIXED: planning records | Governs execution and acceptance |
 | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) | Criteria and test gates for KOS-SKILL-001 | AUTHORITATIVE; AC-001..AC-006 approved under D-209 | Accepted criteria are never edited; a change is a new version |
-| [scripts/](scripts/) | `docs_check.py` (link check), `pipeline/pr_gate.py` (PR gate), `security/` (commit checkers), `check_readme.py` (README check), `contract/semantic_check.py` (two contract rules JSON Schema cannot express), `check_conflict_markers.py` (merge-conflict markers) | INPUT; IMPLEMENTED | `pipeline/` and `security/` are protected paths of the gate |
-| [tests/](tests/) | `commit_message_check/` (commit checker tests), `readme_check/` (README checker tests), `conflict_marker_check/` (conflict-marker checker tests) and `contract/` (schema fixture tests) | EVIDENCE; IMPLEMENTED | `contract/` checks the two schemas and `scripts/contract/semantic_check.py` against fixtures with jsonschema (`python3 -m unittest discover -s tests/contract`); it executes no CT case of the conformance test plan in full |
-| [.github/](.github/) | CODEOWNERS, pull request template, `kritva-gate.json` and four workflows | AUTHORITATIVE | `kritva-gate.json` configures the PR gate |
+| [scripts/](scripts/) | `docs_check.py` (link check), `pipeline/pr_gate.py` (PR gate), `security/` (commit checkers), `check_readme.py` (README check), `contract/semantic_check.py` (two contract rules JSON Schema cannot express) | INPUT; IMPLEMENTED | `pipeline/` and `security/` are protected paths of the gate |
+| [tests/](tests/) | `commit_message_check/` (commit checker tests), `readme_check/` (README checker tests) and `contract/` (schema fixture tests) | EVIDENCE; IMPLEMENTED | `contract/` checks the two schemas and `scripts/contract/semantic_check.py` against fixtures with jsonschema (`python3 -m unittest discover -s tests/contract`, run by the `contract-tests` workflow); it executes no CT case of the conformance test plan in full |
+| [.github/](.github/) | CODEOWNERS, pull request template, `kritva-gate.json` and six workflows | AUTHORITATIVE | `kritva-gate.json` configures the PR gate |
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [docs/architecture/](docs/architecture/) | Architecture overview, eight ADRs and upstream dependency register | PROPOSED; repository-adopted | Architecture baseline candidate |
 | [contract/](contract/) | Draft contract, manifest/report schemas, error-code candidates and conformance test plan | PROPOSED 0.1.1-draft; not approved or released | Specification artifacts only; no runtime or test implementation |
@@ -139,7 +139,7 @@ A `status/` directory holds `status/status.json` (schema 2.0), which reports fac
 
 ## 11. Build, Test, Regression and Validation
 
-CI runs four workflows. `make check` is a local command and is not the same as CI.
+CI runs six workflows; `progress-check` is described in section 10. `make check` is a local command and is not the same as CI.
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
@@ -147,6 +147,7 @@ CI runs four workflows. `make check` is a local command and is not the same as C
 | `pr-acceptance-gate` | pull requests | `scripts/pipeline/pr_gate.py static` against `.github/kritva-gate.json`: report-only rules R01 commit format, R02 task exists and is open, R03 acceptance criteria changed, R04 protected paths, R05 completion record, R06 required workflows, R07 required approvals, R08 dependencies. REJECT fails the check; NEEDS_HUMAN and APPROVE pass it; it posts or updates a report comment and approves and merges nothing |
 | `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
+| `contract-tests` | pull requests; push to `main` | installs jsonschema from `tests/contract/requirements.txt` (hashes pinned), runs `python3 -m unittest discover -s tests/contract` (valid fixtures pass, invalid fixtures are rejected for their stated reason) and lists CT-001..CT-035 with or without fixtures in the job summary; not a required check |
 
 | Command | Effect | Notes |
 |---|---|---|

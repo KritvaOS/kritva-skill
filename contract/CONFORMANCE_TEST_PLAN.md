@@ -93,7 +93,7 @@ No test may replace a missing upstream contract with a mock that is then reporte
 
 ## 6. Execution status and exclusions
 
-All CT entries are PLANNED, not executed. No CI gate or test command is introduced by this plan. Unit, integration and regression gates remain NOT_IMPLEMENTED until KOS-SKILL-002 as the accepted criteria state. This plan does not claim physical, hardware or safety validation, and it does not authorize runtime implementation.
+All CT entries are PLANNED, not executed as conformance tests. Separately from this plan, the `contract-tests` workflow runs schema and semantic fixtures under [tests/contract/](../tests/contract/) that exercise the schema or semantic part of CT-001, CT-004, CT-026, CT-029 and CT-031; `tests/contract/ct_status.py` lists every CT case with or without fixtures. The other 30 cases are not yet executable there. A fixture run executes no runtime behaviour and is not a conformance pass; the workflow is not a required check. Unit, integration and regression gates remain NOT_IMPLEMENTED until KOS-SKILL-002 as the accepted criteria state. This plan does not claim physical, hardware or safety validation, and it does not authorize runtime implementation.
 
 ## 7. Change control
 
