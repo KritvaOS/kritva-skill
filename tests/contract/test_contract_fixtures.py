@@ -7,6 +7,7 @@ what makes it invalid. Test-only dependency: jsonschema (Draft 2020-12). The sem
 """
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -140,6 +141,37 @@ class ForbiddenStates(unittest.TestCase):
         self.assertEqual(run("report", str(FIXTURES / "report" / "invalid" / "cleared-empty-version-range.json")), 1)
         self.assertEqual(run("report", str(FIXTURES / "missing.json")), 2)
         self.assertEqual(run("bogus"), 2)
+
+
+class ContinuousIntegration(unittest.TestCase):
+    """KCI-SKILL-03: a CI workflow runs these fixtures, and every CT case is listed with or without fixtures."""
+
+    WORKFLOW = ROOT / ".github" / "workflows" / "contract-tests.yml"
+
+    def test_workflow_runs_the_contract_tests(self):
+        self.assertTrue(self.WORKFLOW.is_file(), "missing .github/workflows/contract-tests.yml")
+        text = self.WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("python3 -m unittest discover -s tests/contract", text)
+        self.assertIn("--require-hashes -r tests/contract/requirements.txt", text)
+        self.assertIn("python3 tests/contract/ct_status.py", text)
+        self.assertRegex(text, r"(?m)^permissions:\n  contents: read$")
+        self.assertRegex(text, r"(?m)^on:\n  pull_request:\n  push:\n    branches: \[main\]$")
+        uses = re.findall(r"uses:\s*(\S+)", text)
+        self.assertTrue(uses)
+        for ref in uses:
+            with self.subTest(uses=ref):
+                self.assertRegex(ref, r"@[0-9a-f]{40}$", "actions are pinned to a full commit SHA")
+
+    def test_ct_status_lists_every_plan_case(self):
+        spec = importlib.util.spec_from_file_location("ct_status", Path(__file__).resolve().parent / "ct_status.py")
+        ct = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ct)
+        plan = ct.plan_cases((CONTRACT / "CONFORMANCE_TEST_PLAN.md").read_text(encoding="utf-8"))
+        self.assertEqual(list(plan), [f"CT-{n:03d}" for n in range(1, 36)])
+        refs = ct.fixture_refs(cases())
+        self.assertEqual(sorted(set(refs) - set(plan)), [], "cases.json names a CT ID the plan does not have")
+        self.assertIn("CT-004", refs)
+        self.assertIn("CT-029", refs)
 
 
 if __name__ == "__main__":

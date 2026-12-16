@@ -1,0 +1,31 @@
+# contract-tests.yml: runs the contract fixture tests (tests/contract) against contract/*.schema.json and
+# scripts/contract/semantic_check.py: valid fixtures must pass, invalid fixtures must be rejected for their stated
+# reason. It also lists conformance cases CT-001..CT-035 with or without fixtures in the job summary.
+# It executes no runtime behaviour: a fixture covers only the schema or semantic part of a CT case.
+name: contract-tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the test-only dependencies (versions and hashes pinned)
+        run: python3 -m pip install --disable-pip-version-check --no-deps --require-hashes -r tests/contract/requirements.txt
+      - name: Run the contract fixture tests (positive and negative fixtures)
+        run: python3 -m unittest discover -s tests/contract -v
+      - name: List conformance cases with and without fixtures
+        run: python3 tests/contract/ct_status.py | tee -a "$GITHUB_STEP_SUMMARY"
