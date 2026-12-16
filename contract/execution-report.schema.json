@@ -770,6 +770,27 @@
               "termination_status"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "lifecycle_state": {
+                "const": "COMPLETED"
+              }
+            },
+            "required": [
+              "lifecycle_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "termination_status": {
+                "not": {
+                  "const": "UNRESOLVED"
+                }
+              }
+            }
+          }
         }
       ]
     }

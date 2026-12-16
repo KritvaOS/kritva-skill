@@ -1,6 +1,36 @@
 {
-  "description": "Contract fixtures. Every JSON file under fixtures/ is listed here exactly once. expect 'valid' means the fixture must pass; 'invalid' means it must be rejected, and the rejection must mention 'match'. 'refs' names the contract clause or conformance case the fixture exercises.",
+  "description": "Contract fixtures. Every JSON file under fixtures/ is listed here exactly once. expect 'valid' means the fixture must pass both the JSON Schema and the semantic check (scripts/contract/semantic_check.py); 'invalid' means the named layer ('schema' or 'semantic') must reject it with a message that contains 'match'. 'refs' names the contract clause or conformance case the fixture exercises.",
   "cases": [
+    {
+      "file": "manifest/valid/minimal.json",
+      "schema": "manifest",
+      "expect": "valid",
+      "refs": ["SKILL_CONTRACT 3", "CT-001"]
+    },
+    {
+      "file": "manifest/invalid/duplicate-capability-id.json",
+      "schema": "manifest",
+      "expect": "invalid",
+      "layer": "semantic",
+      "match": "duplicate capability_id",
+      "refs": ["CT-004", "Q-CON-05 duplicate capabilities"]
+    },
+    {
+      "file": "manifest/invalid/duplicate-capability-entry.json",
+      "schema": "manifest",
+      "expect": "invalid",
+      "layer": "schema",
+      "match": "non-unique",
+      "refs": ["CT-004", "Q-CON-05 duplicate capabilities"]
+    },
+    {
+      "file": "manifest/invalid/embedded-schema-invalid.json",
+      "schema": "manifest",
+      "expect": "invalid",
+      "layer": "schema",
+      "match": "$.input_schema",
+      "refs": ["SKILL_CONTRACT 3", "Q-CON-05 invalid embedded schema"]
+    },
     {
       "file": "report/valid/cleared-completed.json",
       "schema": "report",
@@ -14,11 +44,42 @@
       "refs": ["CT-026", "CT-031"]
     },
     {
+      "file": "report/valid/declined-empty-version-range.json",
+      "schema": "report",
+      "expect": "valid",
+      "refs": ["CT-029", "SKILL_CONTRACT 2.3"]
+    },
+    {
       "file": "report/invalid/execution-missing-execution-id.json",
       "schema": "report",
       "expect": "invalid",
+      "layer": "schema",
       "match": "execution_id",
       "refs": ["SKILL_CONTRACT 7.2.1 rule 1", "SKILL_CONTRACT 8"]
+    },
+    {
+      "file": "report/invalid/completed-unresolved.json",
+      "schema": "report",
+      "expect": "invalid",
+      "layer": "schema",
+      "match": "$.execution.termination_status",
+      "refs": ["SKILL_CONTRACT 7.1", "Q-CON-05 COMPLETED with UNRESOLVED"]
+    },
+    {
+      "file": "report/invalid/cleared-empty-version-range.json",
+      "schema": "report",
+      "expect": "invalid",
+      "layer": "semantic",
+      "match": "empty version range",
+      "refs": ["CT-029", "SKILL_CONTRACT 2.3", "Q-CON-05 empty version range"]
+    },
+    {
+      "file": "report/invalid/cleared-inverted-version-range.json",
+      "schema": "report",
+      "expect": "invalid",
+      "layer": "semantic",
+      "match": "empty version range",
+      "refs": ["CT-029", "SKILL_CONTRACT 2.3", "Q-CON-05 empty version range"]
     }
   ]
 }

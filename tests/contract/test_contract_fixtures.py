@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Contract tests: the JSON Schemas under contract/ against the fixtures under tests/contract/fixtures/.
+"""Contract tests: the JSON Schemas under contract/ and the semantic check against the fixtures under tests/contract/fixtures/.
 
-Each fixture is listed in fixtures/cases.json with the result it must get. A 'valid' fixture must pass; an 'invalid'
-fixture must be rejected, with a message that names what makes it invalid. Test-only dependency: jsonschema
-(Draft 2020-12). It is not a runtime dependency of anything in this repository.
+Each fixture is listed in fixtures/cases.json with the result it must get. A 'valid' fixture must pass the schema and
+the semantic check; an 'invalid' fixture must be rejected by the layer named in its case, with a message that names
+what makes it invalid. Test-only dependency: jsonschema (Draft 2020-12). The semantic check uses the standard library.
 """
+import importlib.util
 import json
 import unittest
 from pathlib import Path
@@ -18,6 +19,9 @@ SCHEMAS = {
     "manifest": CONTRACT / "manifest.schema.json",
     "report": CONTRACT / "execution-report.schema.json",
 }
+_spec = importlib.util.spec_from_file_location("semantic_check", ROOT / "scripts" / "contract" / "semantic_check.py")
+S = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(S)
 
 
 def load(path):
@@ -32,6 +36,13 @@ def validator(kind):
 def schema_errors(kind, instance):
     """Messages for every schema error, each prefixed with the JSON path of the failing value."""
     return [f"{e.json_path}: {e.message}" for e in validator(kind).iter_errors(instance)]
+
+
+def semantic_errors(kind, instance):
+    return S.problems(kind, instance)
+
+
+LAYERS = {"schema": schema_errors, "semantic": semantic_errors}
 
 
 def cases():
@@ -57,15 +68,17 @@ class Fixtures(unittest.TestCase):
             if case["expect"] != "valid":
                 continue
             with self.subTest(fixture=case["file"]):
-                self.assertEqual(schema_errors(case["schema"], load(FIXTURES / case["file"])), [])
+                doc = load(FIXTURES / case["file"])
+                self.assertEqual(schema_errors(case["schema"], doc), [])
+                self.assertEqual(semantic_errors(case["schema"], doc), [])
 
     def test_invalid_fixtures_are_rejected_for_the_stated_reason(self):
         for case in cases():
             if case["expect"] != "invalid":
                 continue
             with self.subTest(fixture=case["file"]):
-                errors = schema_errors(case["schema"], load(FIXTURES / case["file"]))
-                self.assertTrue(errors, "fixture was accepted")
+                errors = LAYERS[case["layer"]](case["schema"], load(FIXTURES / case["file"]))
+                self.assertTrue(errors, f"the {case['layer']} layer accepted the fixture")
                 self.assertTrue(any(case["match"] in e for e in errors), f"no error mentions {case['match']!r}: {errors}")
 
 
@@ -86,6 +99,47 @@ class ExecutionId(unittest.TestCase):
     def test_execution_id_uses_the_shared_identifier_set(self):
         self.report["execution"]["execution_id"] = "bad id/with spaces"
         self.assertTrue(schema_errors("report", self.report))
+
+
+class ForbiddenStates(unittest.TestCase):
+    """KCI-SKILL-02: states the contract forbids (audit Q-CON-05) are rejected by the schema or the semantic check."""
+
+    def setUp(self):
+        self.report = load(FIXTURES / "report" / "valid" / "cleared-completed.json")
+
+    def test_only_completed_with_unresolved_is_refused(self):
+        for state, status, ok in (("COMPLETED", "UNRESOLVED", False), ("COMPLETED", "NOT_REQUESTED", True),
+                                  ("FAILED", "UNRESOLVED", True), ("CANCELLED", "CONFIRMED", True)):
+            with self.subTest(state=state, status=status):
+                self.report["execution"]["lifecycle_state"] = state
+                self.report["execution"]["termination_status"] = status
+                self.assertEqual(schema_errors("report", self.report) == [], ok)
+
+    def test_version_range_ordering_is_numeric(self):
+        cases = {
+            ">=2.0.0 <2.0.0": True, ">=2.0.1 <2.0.0": True, ">=1.10.0 <1.9.0": True, ">=1.9.0 <1.10.0": False,
+            ">=0.0.9 <0.1.0": False, "1.2.3": False, "^0.0.3": False, "^1.2.0": False,
+        }
+        for selector, empty in cases.items():
+            with self.subTest(selector=selector):
+                self.assertEqual(S.version_range_is_empty(selector), empty)
+
+    def test_semantic_check_tolerates_schema_invalid_input(self):
+        for kind, doc in (("manifest", {"capabilities": "x"}), ("manifest", []), ("report", {"disposition": "CLEARED",
+                          "requested_version_constraint": 5}), ("report", None)):
+            with self.subTest(kind=kind, doc=doc):
+                self.assertIsInstance(S.problems(kind, doc), list)
+
+    def test_cli_exit_codes(self):
+        import subprocess
+        import sys
+        script = ROOT / "scripts" / "contract" / "semantic_check.py"
+        run = lambda *a: subprocess.run([sys.executable, str(script), *a], capture_output=True, text=True).returncode
+        self.assertEqual(run("manifest", str(FIXTURES / "manifest" / "valid" / "minimal.json")), 0)
+        self.assertEqual(run("manifest", str(FIXTURES / "manifest" / "invalid" / "duplicate-capability-id.json")), 1)
+        self.assertEqual(run("report", str(FIXTURES / "report" / "invalid" / "cleared-empty-version-range.json")), 1)
+        self.assertEqual(run("report", str(FIXTURES / "missing.json")), 2)
+        self.assertEqual(run("bogus"), 2)
 
 
 if __name__ == "__main__":

@@ -41,6 +41,8 @@
     "capabilities": {
       "type": "array",
       "minItems": 1,
+      "uniqueItems": true,
+      "description": "Each capability_id appears once. Identical entries are rejected here; a repeated capability_id with other members (CT-004) is rejected by the semantic check (scripts/contract/semantic_check.py).",
       "items": {
         "type": "object",
         "required": [
@@ -116,6 +118,7 @@
   },
   "$defs": {
     "embeddedObjectSchema": {
+      "$ref": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "required": [
         "$schema",
@@ -135,7 +138,7 @@
         }
       },
       "additionalProperties": true,
-      "description": "The embedded value MUST separately validate as a JSON Schema Draft 2020-12 schema."
+      "description": "The embedded value MUST be a valid JSON Schema Draft 2020-12 schema; the $ref to the 2020-12 meta-schema enforces this."
     },
     "precondition": {
       "type": "object",
