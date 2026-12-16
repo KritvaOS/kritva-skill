@@ -1,0 +1,33 @@
+{
+  "skill_id": "example.pick_place",
+  "skill_version": "1.2.3",
+  "contract_version": "0.1.1-draft",
+  "summary": "Pick one object and place it at a target pose.",
+  "capabilities": [
+    {"capability_id": "motion.command", "version": "0.1.0", "required_permission_ids": ["motion.submit"]},
+    {"capability_id": "sense.object_pose", "version": "0.1.0"}
+  ],
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:example:skill:pick_place:input:1.2.3",
+    "type": "object",
+    "required": ["object_id"],
+    "properties": {"object_id": {"type": "string", "minLength": 1}},
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:example:skill:pick_place:output:1.2.3",
+    "type": "object",
+    "properties": {"placed": {"type": "boolean"}}
+  },
+  "preconditions": [
+    {"id": "pre-0001", "description": "Gripper is empty.", "required": true, "check": {}}
+  ],
+  "permission_requirements": [
+    {"permission_id": "skill.invoke", "operation": "invoke", "scope": {}}
+  ],
+  "resource_limits": [
+    {"resource_id": "wall_time", "maximum": 30000, "unit": "ms"}
+  ]
+}

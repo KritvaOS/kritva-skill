@@ -660,6 +660,7 @@
     "execution": {
       "type": "object",
       "required": [
+        "execution_id",
         "lifecycle_state",
         "ended_at",
         "termination_status",
@@ -671,6 +672,10 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "execution_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Identifier of this Skill run: the execution identifier every event carries (contract section 8) and the prefix of each step's client_request_id, <execution_id>:<step_seq> (contract 7.2.1 rule 1)."
+        },
         "lifecycle_state": {
           "enum": [
             "COMPLETED",
@@ -764,6 +769,27 @@
             "required": [
               "termination_status"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lifecycle_state": {
+                "const": "COMPLETED"
+              }
+            },
+            "required": [
+              "lifecycle_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "termination_status": {
+                "not": {
+                  "const": "UNRESOLVED"
+                }
+              }
+            }
           }
         }
       ]
