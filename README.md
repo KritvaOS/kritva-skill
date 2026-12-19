@@ -30,7 +30,7 @@ Kritva Skill is the part of Kritva OS V2 that will own the Skill manifest and ex
 
 **This repository does not own**: capability implementations (kritva-sense, -motion, -mind), the control plane (kritva-raas), and the platform foundation (kritva-core).
 
-**Implementation state.** IMPLEMENTED: governance baseline and repository checks. ARCHITECTURE: eight PROPOSED ADRs, repository-adopted through pull request #25, are consolidated under [docs/architecture/](docs/architecture/). SPECIFICATION: a draft 0.1.0 package now exists under [contract/](contract/), including manifest and execution-report schemas, error-code candidates and a conformance test plan; it is PROPOSED, not approved or released. NOT IMPLEMENTED: runtime, validator, source code, conformance test (CT) implementation (only schema fixture tests and a two-rule semantic check exist, under `tests/contract/` and `scripts/contract/`), unit/integration/regression gates and release. KOS-SKILL-001 is IN_PROGRESS; AC-001..AC-006 are Owner-approved under D-209, but task acceptance and programme credit are separate. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
+**Implementation state.** IMPLEMENTED: governance baseline and repository checks. ARCHITECTURE: eight PROPOSED ADRs, repository-adopted through pull request #25, are consolidated under [docs/architecture/](docs/architecture/). SPECIFICATION: a draft 0.1.0 package now exists under [contract/](contract/), including manifest and execution-report schemas, error-code candidates and a conformance test plan; it is PROPOSED, not approved or released. NOT IMPLEMENTED: runtime, validator, source code, conformance test (CT) implementation (only schema fixture tests and a two-rule semantic check exist, under `tests/contract/` and `scripts/contract/`), unit/integration/regression gates and release. KOS-SKILL-001 is COMPLETE and accepted by the program (owner acceptance 2026-12-09, kritva-program D-226, approval A911) under criteria version 2 (D-225), on specification-level evidence; AC-001..AC-006 are Owner-approved under D-209. Acceptance of the task is not a runtime, a release or contract approval. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
 
 ## 2. Position in the KritvaOS Ecosystem
 
@@ -38,7 +38,7 @@ Kritva Skill is one of the capability repositories planned for Kritva OS V2, nex
 
 ## 3. Architecture
 
-The proposed architecture package is under [docs/architecture/](docs/architecture/). It records eight ADRs, repository-adopted as PROPOSED through pull request #25. The draft specification package is under [contract/](contract/); it is not an approved or released interface. AC-001..AC-006 are Owner-approved under D-209; KOS-SKILL-001 remains IN_PROGRESS. Upstream compatibility approvals, runtime implementation and conformance test implementation remain outstanding. Interfaces are contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Manifest conformance is a software property and does not show that an executed Skill is safe on a robot.
+The proposed architecture package is under [docs/architecture/](docs/architecture/). It records eight ADRs, repository-adopted as PROPOSED through pull request #25. The draft specification package is under [contract/](contract/); it is not an approved or released interface. AC-001..AC-006 are Owner-approved under D-209; KOS-SKILL-001 is accepted under criteria version 2 (D-225, D-226). Upstream compatibility approvals, runtime implementation and conformance test implementation remain outstanding. Interfaces are contract-first and versioned independently of program phases ([AGENTS.md](AGENTS.md)). Manifest conformance is a software property and does not show that an executed Skill is safe on a robot.
 
 ## 4. Documents to Read First
 
@@ -109,7 +109,7 @@ Proposed milestone outcomes below; the dates live only in kritva-program `v2/pla
 
 | ID | Program milestone | Status recorded here | Outcome (proposed) |
 |---|---|---|---|
-| V2-M0-SKILL-001 | V2-M0 FOUNDATION | IN_REVIEW (this change) | Repository governance baseline merged: acceptance criteria, CI checks, CODEOWNERS, AGENTS.md. |
+| V2-M0-SKILL-001 | V2-M0 FOUNDATION | BASELINE MERGED, NOT CLOSED (KOS-SKILL-M0-001 accepted, kritva-program approval A892; see [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md)) | Repository governance baseline merged: acceptance criteria, CI checks, CODEOWNERS, AGENTS.md. |
 | V2-M1-SKILL-001 | V2-M1 STUDIO | PROPOSED | Architecture baseline and PROPOSED 0.1.0-draft contract package (schemas and plan exist; no runtime, validation implementation or M1 closure). |
 | PROPOSED-NEW-SKILL-002 | V2-M2 BUILD & ARTIFACT | PROPOSED programme work item | Build and package. |
 | PROPOSED-NEW-SKILL-003 | V2-M3 CONTROL PLANE | PROPOSED programme work item | Control Plane registration through an approved public interface. |
@@ -132,7 +132,7 @@ A `status/` directory holds `status/status.json` (schema 2.0), which reports fac
 
 | Dimension | Source record | Authority |
 |---|---|---|
-| Execution | the task status in [planning/TASKS.md](planning/TASKS.md); KOS-SKILL-001 is IN_PROGRESS | The task owner records it |
+| Execution | the task status in [planning/TASKS.md](planning/TASKS.md); KOS-SKILL-001 is ACCEPTED (D-226; credited by kritva-program, approval A911) | The task owner records it |
 | Evidence | none recorded: no CI run, test result or review record is cited as task evidence | Evidence is recorded at acceptance, by the author, and checked by another reviewer |
 | Acceptance | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), the review record and the central approvals in kritva-program | The independent reviewer and the owner, never a status report |
 | Release readiness | not defined: no release, tag or completion record exists | The owner, through the central gates |
