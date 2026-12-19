@@ -1,13 +1,13 @@
 {
   "baseline_tasks": {
-    "accepted_tasks": 1,
-    "baseline_tasks": 1,
-    "rows": 5
+    "accepted_tasks": 2,
+    "baseline_tasks": 2,
+    "rows": 4
   },
   "evidence_notes": [],
   "execution": {
-    "complete": 1,
-    "tasks": 1
+    "complete": 2,
+    "tasks": 2
   },
   "foundation": {
     "accepted_tasks": 0,
@@ -23,10 +23,10 @@
       "rows": 0
     },
     "M1": {
-      "accepted": 0,
-      "baseline": 0,
-      "point": 5,
-      "rows": 1
+      "accepted": 5,
+      "baseline": 5,
+      "point": 0,
+      "rows": 0
     },
     "M2": {
       "accepted": 0,
@@ -55,8 +55,10 @@
   },
   "program": {
     "baseline_approved": true,
-    "baseline_version": 12,
-    "generated_at": "2026-11-08T12:16:37Z",
+    "baseline_version": 20,
+    "generated_at": "2026-12-19T07:01:45Z",
+    "release_evaluated_at": "2026-12-19T07:01:45Z",
+    "release_scope": "program",
     "release_state": "NOT_READY",
     "view": "https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md"
   },
@@ -67,20 +69,20 @@
     {
       "accepted": true,
       "execution": "COMPLETE",
+      "id": "KOS-SKILL-001",
+      "kind": "baselined",
+      "milestone": "M1",
+      "title": "Skill manifest and execution contract",
+      "weight": 5
+    },
+    {
+      "accepted": true,
+      "execution": "COMPLETE",
       "id": "KOS-SKILL-M0-001",
       "kind": "baselined",
       "milestone": "M0",
       "title": "Skill governance and acceptance review",
       "weight": 3
-    },
-    {
-      "accepted": false,
-      "execution": "IN_PROGRESS",
-      "id": "KOS-SKILL-001",
-      "kind": "planned",
-      "milestone": "M1",
-      "title": "Skill foundational contract and capability integration",
-      "weight": 5
     },
     {
       "accepted": false,
