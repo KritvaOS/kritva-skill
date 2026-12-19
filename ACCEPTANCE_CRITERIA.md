@@ -1,6 +1,6 @@
 # Acceptance Criteria: kritva-skill
 
-Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). The functional criteria AC-001 through AC-006 in section 3 are Owner-approved normative acceptance criteria for `KOS-SKILL-001`, by program decision D-209 (2026-12-07), exactly as written at the reviewed revision. This approves the criteria only; it does not accept or complete the task, award weight or credit, or constitute a release. Section 3B remains governed separately by D-195 and the preview process recorded there. The remaining specification, provisional-dependency, evidence and completion requirements in this document continue to apply.
+Standard: the Kritva V2 acceptance standard, APPROVED (PD-005 and PD-006 by D-080) and controlling under Owner decision Q-OD-01 (2026-12-19); authoritative copy `common/acceptance/ACCEPTANCE_STANDARD.md` in `KritvaOS/kritva-standard`. The functional criteria AC-001 through AC-006 in section 3 are Owner-approved normative acceptance criteria for `KOS-SKILL-001`, by program decision D-209 (2026-12-07), exactly as written at the reviewed revision. This approves the criteria only; it does not accept or complete the task, award weight or credit, or constitute a release. Section 3B remains governed separately by D-195 and the preview process recorded there. The remaining specification, provisional-dependency, evidence and completion requirements in this document continue to apply.
 
 ## 1. Purpose and scope
 
