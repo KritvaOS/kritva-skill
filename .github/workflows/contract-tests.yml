@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   contract-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Install the test-only dependencies (versions and hashes pinned)
         run: python3 -m pip install --disable-pip-version-check --no-deps --require-hashes -r tests/contract/requirements.txt
       - name: Run the contract fixture tests (positive and negative fixtures)
