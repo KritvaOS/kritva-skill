@@ -5,7 +5,6 @@
 **Milestone:** `V2-M1` — Studio  
 **Preview package:** Skill contract `0.1.0-draft`  
 **Record date:** 2026-12-07
-**Later status (note added 2026-12-19):** after this record, the owner approved criteria version 2 for `KOS-SKILL-001` (kritva-program D-225, 2026-12-09) and accepted the task under them (D-226, 2026-12-09; kritva-program approval A911). Where this record says the task remains `IN_PROGRESS`, it describes the state on its record date.
 
 ## 1. Purpose and status boundary
 
