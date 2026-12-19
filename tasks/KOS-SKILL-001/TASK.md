@@ -1,6 +1,6 @@
 # KOS-SKILL-001: Skill manifest and execution contract
 
-Status: IN_REVIEW (evidence in [EVIDENCE.md](EVIDENCE.md); owner acceptance pending). Milestone: V2-M1-SKILL-001. The eight architecture decisions (ADR-001 to ADR-008) remain a PROPOSED architecture baseline adopted by pull request #25 and recorded in kritva-program as D-158; normative contract work remains subject to upstream contract review. Functional criteria AC-001 through AC-006 are Owner-approved under kritva-program D-209 (2026-12-07). Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B separately governs the M1 preview package and tag conditions.
+Status: ACCEPTED (owner acceptance 2026-12-09, kritva-program D-226, approval A911, under criteria version 2 approved by D-225; evidence in [EVIDENCE.md](EVIDENCE.md)). Milestone: V2-M1-SKILL-001. The eight architecture decisions (ADR-001 to ADR-008) remain a PROPOSED architecture baseline adopted by pull request #25 and recorded in kritva-program as D-158; normative contract work remains subject to upstream contract review. Functional criteria AC-001 through AC-006 are Owner-approved under kritva-program D-209 (2026-12-07). Criteria approval is not task acceptance, completion, credit or release. D-195 section 3B separately governs the M1 preview package and tag conditions.
 
 ## Start
 
