@@ -13,7 +13,7 @@
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
 | Architecture | proposed architecture decisions; repository-adopted as PROPOSED ([docs/architecture/](docs/architecture/)) |
-| Contract Specification | PROPOSED 0.1.1-draft; not approved or released ([contract/](contract/)); `v0.1.0` preview tag identifies 0.1.0-draft |
+| Contract Specification | PROPOSED 0.1.1-draft; not approved or released ([contract/](contract/)); the annotated pre-release tag `v0.1.1-draft` identifies 0.1.1-draft and the `v0.1.0` preview tag identifies 0.1.0-draft |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) and [planning/MILESTONE_STATUS.md](planning/MILESTONE_STATUS.md) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) |
 | Acceptance Criteria | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) |
@@ -135,7 +135,7 @@ A `status/` directory holds `status/status.json` (schema 2.0), which reports fac
 | Execution | the task status in [planning/TASKS.md](planning/TASKS.md); KOS-SKILL-001 is ACCEPTED (D-226; credited by kritva-program, approval A911) | The task owner records it |
 | Evidence | none recorded: no CI run, test result or review record is cited as task evidence | Evidence is recorded at acceptance, by the author, and checked by another reviewer |
 | Acceptance | [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), the review record and the central approvals in kritva-program | The independent reviewer and the owner, never a status report |
-| Release readiness | not defined: no release, tag or completion record exists | The owner, through the central gates |
+| Release readiness | not defined: no release or completion record exists; the `v0.1.0` and `v0.1.1-draft` tags mark contract drafts, not releases | The owner, through the central gates |
 
 ## 11. Build, Test, Regression and Validation
 
@@ -176,7 +176,7 @@ No implementation and no safety case exist at this planning stage: the repositor
 
 ## 14. Release and Versioning
 
-No release exists. The contract document and schemas are drafts at `0.1.1-draft` (the `v0.1.0` preview tag marks 0.1.0-draft); no Skill artifact release version or release tag is established. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
+No release exists. The contract document and schemas are drafts at `0.1.1-draft`. Two tags mark drafts, not releases: `v0.1.0` (preview, 0.1.0-draft) and `v0.1.1-draft`, an annotated, unsigned pre-release tag on commit `80957f0dad5f04b2220c5f286e79329b22fb23b1` (Owner decision of 2026-12-21; signed tags begin with the next release). KOS-SKILL-001 acceptance evidence (D-226) stays pinned to commit `ef4924a492a62f604b1139097464e27f8891f29a`; no Skill artifact release version or release tag is established. The plan is annotated SemVer tags (`vMAJOR.MINOR.PATCH`) created only after the approved merge, with contracts versioned independently of program phases and a MAJOR version for a breaking contract change ([AGENTS.md](AGENTS.md) sections 2 and 6). A milestone closes only through an approved completion record. This README records no release state.
 
 ## 15. Ownership and Escalation
 
