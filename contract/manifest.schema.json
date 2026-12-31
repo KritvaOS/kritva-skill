@@ -30,8 +30,8 @@
     },
     "contract_version": {
       "type": "string",
-      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$",
-      "description": "SemVer of the Skill contract followed by this manifest; draft versions may carry a prerelease label."
+      "const": "0.1.1-draft",
+      "description": "Version of the Skill contract this document follows. It must equal the version at the end of this schema's $id; a document for another version is not valid against this schema."
     },
     "summary": {
       "type": "string",

@@ -41,7 +41,7 @@ The following identifiers are distinct and MUST NOT be conflated:
 | `skill_id` | Stable logical identity of one Skill, unchanged across its releases | Lowercase dotted identifier; proposed grammar is in section 3 |
 | `skill_version` | Version of one immutable Skill release | SemVer `MAJOR.MINOR.PATCH`; no pre-release selector in the initial Mind proposal |
 | Release identity | Immutable identity of one published artifact | Six fields in section 2.1 |
-| `contract_version` | Version of this Skill contract understood by a producer/consumer | SemVer; this draft is `0.1.1-draft` |
+| `contract_version` | Version of this Skill contract understood by a producer/consumer | SemVer; this draft is `0.1.1-draft`, and each schema accepts only that version |
 | Schema `$id` | Identifier of an individual JSON Schema artifact | URN ending in the schema's contract draft version |
 
 A Skill version does not version this contract. A JSON Schema URN identifies a schema artifact; it is not a network endpoint.

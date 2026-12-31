@@ -57,6 +57,24 @@ class SchemaFiles(unittest.TestCase):
                 Draft202012Validator.check_schema(load(path))
 
 
+class ContractVersion(unittest.TestCase):
+    """Each schema accepts only the contract version at the end of its $id (KSTD-CON-001 2.2, PROPOSED)."""
+
+    def test_const_equals_the_version_in_the_id(self):
+        for kind, path in SCHEMAS.items():
+            with self.subTest(schema=path.name):
+                schema = load(path)
+                self.assertEqual(schema["properties"]["contract_version"]["const"], schema["$id"].rsplit(":", 1)[1])
+
+    def test_a_document_for_another_version_is_rejected(self):
+        for kind, name in (("manifest", "manifest/valid/minimal.json"), ("report", "report/valid/declined.json")):
+            for version in ("0.1.0", "0.1.1", "1.0.0", "0.1.1-rc.1"):
+                with self.subTest(schema=kind, version=version):
+                    doc = load(FIXTURES / name)
+                    doc["contract_version"] = version
+                    errors = schema_errors(kind, doc)
+                    self.assertTrue(any("contract_version" in e for e in errors), errors)
+
 class Fixtures(unittest.TestCase):
     def test_every_fixture_is_listed_once(self):
         listed = [c["file"] for c in cases()]
