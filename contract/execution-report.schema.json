@@ -20,7 +20,8 @@
     },
     "contract_version": {
       "type": "string",
-      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$"
+      "const": "0.1.1-draft",
+      "description": "Version of the Skill contract this document follows. It must equal the version at the end of this schema's $id; a document for another version is not valid against this schema."
     },
     "created_at": {
       "type": "string",

@@ -80,6 +80,22 @@
       "layer": "semantic",
       "match": "empty version range",
       "refs": ["CT-029", "SKILL_CONTRACT 2.3", "Q-CON-05 empty version range"]
+    },
+    {
+      "file": "manifest/invalid/other-contract-version.json",
+      "schema": "manifest",
+      "expect": "invalid",
+      "layer": "schema",
+      "match": "'0.1.1-draft' was expected",
+      "refs": ["SKILL_CONTRACT 2", "KSTD-CON-001 2.2 (PROPOSED)"]
+    },
+    {
+      "file": "report/invalid/other-contract-version.json",
+      "schema": "report",
+      "expect": "invalid",
+      "layer": "schema",
+      "match": "'0.1.1-draft' was expected",
+      "refs": ["SKILL_CONTRACT 2", "KSTD-CON-001 2.2 (PROPOSED)"]
     }
   ]
 }
